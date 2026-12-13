@@ -1,6 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "dev": "npm --prefix ./Project-1-main run dev"
+    "dev": "npm --prefix ./Project-1-main run dev",
+    "build": "npm --prefix ./Project-1-main run build",
+    "test": "npm --prefix ./Project-1-main test"
   }
 }

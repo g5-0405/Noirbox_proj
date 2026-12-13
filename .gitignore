@@ -32,6 +32,10 @@ desktop.ini
 
 # Project-specific generated / disposable files
 java-app/sources.txt
+java-app/out-test/
+java-app/test-sources.txt
+out-test/
+coverage/
 reports/
 
 # hosted build output + local wrangler state

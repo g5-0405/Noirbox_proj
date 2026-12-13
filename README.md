@@ -1,33 +1,36 @@
-# NOIRBOX — Cinema Ticket Booking (React + Java + MySQL)
+# NOIRBOX — Cinema Ticket Booking
 
-### ▶ [Open the website](https://noirbox-cinema-g6br4p.freebuff.site)
+### ▶ Live website: <https://noirbox-cinema-g6br4p.freebuff.site>
 
-**Live and public — it opens on any device, no setup needed:**
-<https://noirbox-cinema-g6br4p.freebuff.site>
+One project for three subjects: **DBMS**, **Programming in Java** and
+**Front End Engineering-II**.
 
-The hosted build (`hosted/`) serves the same React app and the same REST API from a
-Cloudflare Worker, with SQLite (D1) standing in for MySQL. The original MySQL + JDBC
-version below still runs locally exactly as before.
-
-One project, two subjects:
-
-| Part | Subject | Where |
-|---|---|---|
-| Booking website (React + Vite), now **live** against MySQL | design / prototype | `Project-1-main/` |
-| MySQL database: schema, triggers, procedures, use cases | DBMS (24CSE0209) | `database/` |
-| Java console application (JDBC) | Programming in Java (25CSE0202) | `java-app/` |
-| Java HTTP API used by the website | Programming in Java + DBMS | `java-app/src/noirbox/api/` |
-| Reports and viva answers | both | `docs/` |
-
-The website and the console application talk to the **same MySQL database** through the
-same Java DAO/service classes. There is no mock data path any more: movies, shows,
-booked seats, bookings and reviews all come from `noirbox_db`.
+A visitor opens the site, picks a city and a movie, chooses a show, clicks seats on a
+seat map, fills a small form and gets a ticket with a booking id. He can open
+**My Bookings** to see or cancel it. The same data is stored in **MySQL**, and the
+Java program can read and write that data too.
 
 ---
 
-## Run everything
+## What is inside, in simple words
 
-### 1. Database (once)
+| I want to see… | Open this folder | Subject |
+|---|---|---|
+| The website (React) | `Project-1-main/` | Front End Engineering-II (25CSE0203) |
+| The database (MySQL) | `database/` | DBMS (24CSE0209) |
+| The Java program (JDBC + REST API) | `java-app/` | Programming in Java (25CSE0202) |
+| The reports and viva answers | `docs/` | all three |
+| A small console-only Java version | `noirbox_basic/` | extra practice |
+
+**The three parts talk to each other.** The website calls the Java REST API, and the
+Java API runs SQL on MySQL. So a seat booked on a phone is stored once, in the
+database, and every other device sees it.
+
+---
+
+## Quick start (about 5 minutes)
+
+### 1. Database — run once
 
 ```bash
 mysql -u root -p < database/01_schema.sql
@@ -36,64 +39,143 @@ mysql -u root -p < database/03_sample_data.sql
 mysql -u root -p < database/04_procedures_functions.sql
 ```
 
-Order matters: the triggers must exist before the sample bookings are inserted.
+The order matters: the triggers must exist before the sample bookings are inserted.
 
-### 2. Java API (keep this window open)
+### 2. Java API — keep this window open
 
-```powershell
-cd D:\noirbox_proj\java-app
-.\serve.bat
+```bat
+cd java-app
+serve.bat
 ```
-Listens on **http://localhost:8080/api** — check `http://localhost:8080/api/health`.
+
+It listens on <http://localhost:8080/api> — check <http://localhost:8080/api/health>.
 
 ### 3. Website
 
-```powershell
-cd D:\noirbox_proj
+```bash
 npm run dev
 ```
-Open **http://localhost:5173** (the port is pinned in `Project-1-main/vite.config.js`).
 
-### Hosted version (no MySQL needed)
+Open <http://localhost:5173>.
 
-```powershell
-cd D:\noirbox_proj\Project-1-main; npm run build
-cd ..; rm -rf hosted/public; cp -r Project-1-main/dist hosted/public
-cd hosted; npx wrangler dev        # http://localhost:8787
-```
-`hosted/worker.js` implements every endpoint of the Java API on D1 and seeds the
-sample data on first request, so the public site needs no database server.
+### 4. Extra: the console version
 
-### Console version (for the Java viva)
-
-```powershell
-cd D:\noirbox_proj\java-app
-.\run.bat
+```bat
+cd java-app
+run.bat
 ```
 
 ---
 
-## What the website can do now
+## Tests (run these before the viva)
 
-- Browse movies, shows and theatres — read from MySQL (`/api/movies`, `/api/shows`).
-- Seat map shows the **real booked seats** of that show (`/api/shows/{id}/seats`).
-- Booking goes through `BookingService`: one JDBC transaction, row lock
-  (`SELECT ... FOR UPDATE`), price from the MySQL function `fn_seat_price`,
-  and `UNIQUE(show_id, seat_no)` as the final guard.
-- If two people pick the same seat, the second request gets **HTTP 409** and the site
-  asks the user to choose other seats — nothing is half-saved.
-- My Bookings lists the user's bookings from MySQL and can **cancel** them
-  (seats are released by the `AFTER DELETE` trigger).
-- Reviews are stored in `review` / `review_tag`; the trigger derives the verdict,
-  and "Helpful" votes increment `review.likes`.
-- **Live across devices**, the way BookMyShow behaves: reviews, helpful votes and
-  booked seats are shared server-side, and the pages re-read them on their own —
-  a review written on one phone shows up on the others within ~10 seconds, and a
-  seat booked elsewhere turns occupied within ~5 seconds, no reload needed.
-- If someone takes a seat you had already picked, it is dropped from your selection
-  with a message, so you never pay for an unavailable seat.
+| What | Command | Result on 13 Dec 2026 |
+|---|---|---|
+| Website tests (Jest + React Testing Library) | `cd Project-1-main` then `npm test` | **20 tests passed** |
+| Java tests (plain Java, no library) | `cd java-app` then `run-tests.bat` | **26 tests passed** |
+| Website production build | `cd Project-1-main` then `npm run build` | builds in ~1.3 s, one file per page |
+| Database check | `database/README.md` → "Quick checks" | 12 tables, 3 views, 3 triggers |
 
-### API endpoints
+The website tests check the pricing functions, the movie card and the empty state.
+The Java tests check seat validation, the JSON writer and the custom exceptions.
+
+---
+
+## The three subjects, one by one
+
+### 1. DBMS — 24CSE0209 (50 marks, 14–18 Dec 2026)
+
+**Folder:** `database/` · **Report:** `docs/DBMS_Report.md`
+
+| What the paper asks | Where it is |
+|---|---|
+| Case study and users | `DBMS_Report.md` §1–2 |
+| E-R diagram with cardinalities | `DBMS_Report.md` §3 |
+| E-R to tables, keys, constraints | `DBMS_Report.md` §4, `01_schema.sql` |
+| Normalization 1NF, 2NF, 3NF, BCNF | `DBMS_Report.md` §5 |
+| Use cases with SQL | `05_use_cases.sql` (17 use cases) |
+| Procedures, functions, cursors, triggers, handlers | `04_procedures_functions.sql`, `02_triggers.sql` |
+| Transactions, indexing, DCL | `DBMS_Report.md` §8–9 |
+
+- 12 tables, 3 views, 6 indexes, 4 functions, 4 procedures.
+- The database guarantees that one seat of one show is never sold twice
+  (`UNIQUE(show_id, seat_no)` plus a transaction in `sp_book_ticket`).
+- A trigger keeps `seats_available` correct, so the seat count never goes wrong.
+- A trigger writes an `audit_log` row for every booking change.
+
+One command to remember for the demo:
+
+```sql
+CALL sp_book_ticket(3, 22, 'C1,C2', 'UPI', @id, @total);
+SELECT @id, @total;
+SELECT seats_available FROM movie_show WHERE show_id = 22;   -- 2 seats less
+```
+
+### 2. Programming in Java — 25CSE0202 (25 marks, 14–18 Dec 2026)
+
+**Folder:** `java-app/` · **Report:** `docs/Java_Report.md`
+
+| What the paper asks | Where it is |
+|---|---|
+| Working application | `run.bat` (console) and `serve.bat` (REST API) |
+| Reliability and tests | `test/NoirboxTests.java`, `run-tests.bat` |
+| OOP, collections, exceptions | `model/`, `service/`, `exception/` |
+| JDBC and SQL | `dao/`, `db/` (`PreparedStatement`, `ResultSet`) |
+| Threads | `concurrent/SeatBookingSimulator.java` |
+| GitHub, README, setup | this file and `docs/Java_Report.md` |
+
+- One class per job: `model` holds data, `dao` writes SQL, `service` holds rules,
+  `api` answers the website, `Main` runs the console menu.
+- Every input is checked, so a wrong answer never crashes the program.
+- Custom exceptions (`BookingException`, `SeatUnavailableException`) explain a failure
+  in words the user can read.
+
+### 3. Front End Engineering-II — 25CSE0203 (40 marks, from 14 Dec 2026)
+
+**Folder:** `Project-1-main/` · **Report:** `docs/FEE_Report.md`
+
+| What the paper asks | Where it is |
+|---|---|
+| React components and pages | `src/pages/` (8 pages), `src/components/` |
+| Routing | `src/App.jsx` (`react-router-dom` v7) |
+| State management | `src/context/AppContext.jsx` + local `useState` |
+| REST API with loading, empty, error states | `src/api.js`, every page |
+| Search, filter, sort | `src/pages/Movies.jsx` |
+| Testing | `src/__tests__/` (Jest + React Testing Library) |
+| Performance | lazy loading of pages, `useMemo`, `useCallback`, debounce |
+| Deployment | live URL above, build in `hosted/` |
+
+---
+
+## Folder map
+
+```
+noirbox_proj/
+├── Project-1-main/     React website (Vite, Tailwind, React Router)
+├── java-app/           Java console app + REST API (JDBC)
+├── database/           MySQL schema, triggers, data, procedures, use cases
+├── docs/               reports, viva answers, checklist, PDF guide
+├── hosted/             public build served on the live URL
+└── noirbox_basic/      tiny console-only version (learning aid)
+```
+
+---
+
+## Documentation
+
+| File | Use it for |
+|---|---|
+| `docs/SUBMISSION_CHECKLIST.md` | **Start here.** Each rubric line, its marks, its proof, and a 10-minute demo script |
+| `docs/DBMS_Report.md` | DBMS report: ER diagram, schema, normalization, use cases |
+| `docs/Java_Report.md` | Java report: objectives, classes, concept table, demo script |
+| `docs/FEE_Report.md` | Website report: pages, state, API, tests, performance |
+| `docs/Viva_QA.md` | 49 short questions with answers |
+| `docs/NOIRBOX_Viva_Guide.pdf` | printable guide (30 A4 pages) |
+| `docs/build_pdf.mjs` | rebuilds that PDF (`node docs/build_pdf.mjs`) |
+
+---
+
+## API endpoints
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -113,79 +195,52 @@ cd D:\noirbox_proj\java-app
 | POST | `/api/reviews/{id}/vote` | mark helpful |
 | DELETE | `/api/reviews/{id}?email=` | delete own review |
 
-Browser requests are form-encoded, so the Java side needs no JSON library
-(`noirbox/api/Json.java` only writes JSON).
+If two people pick the same seat, the second request gets **HTTP 409** and the site
+asks for other seats. Nothing is half-saved.
+
+---
+
+## How the project behaves
+
+- Seat prices: rows A–B premium (×1.55), C–F executive (×1.20), G–J normal (×1.00),
+  plus a ₹28 convenience fee per ticket, 136 seats per show.
+- Shows exist for today, tomorrow and the day after.
+- Reviews, helpful votes and booked seats are shared across devices and refresh
+  on their own (about 5 seconds for seats, 10 seconds for reviews).
+- Payment is simulated. There is no real gateway.
+- The API uses CORS `*` and a demo email login — fine for a college demo, not for
+  production.
 
 ---
 
 ## Keeping the GitHub repo in step
 
 The `post-commit` hook in `.githooks/` pushes every commit to
-<https://github.com/g5-1468/Noirbox_proj>, so other contributors get the same code
-by pulling. Enable it once per clone:
+<https://github.com/g5-1468/Noirbox_proj>. Enable it once per clone:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-After that a normal `git add -A && git commit -m "..."` also updates GitHub.
-
 ### If you work from a fork
 
-The repo has three forks (`g5-0405`, `g5-0135`, `bhavesh08-k`). Forks never update on
-their own, so bring yours level with the upstream `main` and push it back:
-
 ```bash
-git remote add upstream https://github.com/g5-1468/Noirbox_proj.git   # once per clone
+git remote add upstream https://github.com/g5-1468/Noirbox_proj.git   # once
 git fetch upstream
 git merge --ff-only upstream/main
 git push
 ```
 
-Or press **Sync fork → Update branch** on your fork's GitHub page. Every collaborator
-then has the same code, the same live URL and the same live database.
-
-## Subject deliverables
-
-### DBMS (24CSE0209)
-
-- `database/01_schema.sql` — 12 tables in 3NF/BCNF, keys, CHECK/UNIQUE constraints,
-  6 indexes, 3 views.
-- `database/02_triggers.sql` — seat availability on insert/delete + audit log,
-  review validation with `SIGNAL`.
-- `database/03_sample_data.sql` — same cities, theatres, movies, cast and shows
-  that the website displays.
-- `database/04_procedures_functions.sql` — 4 functions, 4 procedures (transaction,
-  cursor, `WHILE`, `EXIT HANDLER`).
-- `database/05_use_cases.sql` — 17 use cases: joins, aggregates, sub-queries, UNION,
-  views, DCL, manual transaction, `EXPLAIN`.
-
-### Programming in Java (25CSE0202)
-
-- `java-app/src/noirbox/model` — entities (encapsulation, constructors).
-- `java-app/src/noirbox/dao` — JDBC with `PreparedStatement` and `ResultSet` mapping.
-- `java-app/src/noirbox/db` — `DBConnection` + generic `JdbcHelper<T>`.
-- `java-app/src/noirbox/service` — transactions, streams/collectors, CSV export,
-  `ExecutorService`, `CallableStatement`.
-- `java-app/src/noirbox/api` — HTTP server, routing, JSON writing, CORS, status codes.
-- `java-app/src/noirbox/concurrent` — thread pool + `synchronized` seat reservation.
-- `java-app/src/noirbox/util` / `exception` — validated input and custom exceptions.
-
-### Documentation
-
-- `docs/DBMS_Report.md` — ER diagram, schema, normalization, use cases, triggers,
-  transactions, indexing, security.
-- `docs/Java_Report.md` — problem statement, class structure, concept mapping,
-  demo script (console + API).
-- `docs/Viva_QA.md` — 49 questions with short answers.
+Or press **Sync fork → Update branch** on your fork's GitHub page.
 
 ---
 
-## Notes
+## Text for the GitHub "About" box
 
-- Payments are simulated; no payment gateway is called.
-- The API uses CORS `*` and no authentication beyond the demo email login — fine for a
-  college demo, not for production.
-- Seat rules match everywhere: rows A–B premium (×1.55), C–F executive (×1.20),
-  G–J normal (×1.00), ₹28 convenience fee per ticket, 136 seats per show.
-- Sample shows exist for today, tomorrow and the day after.
+Paste this in **Settings → About** (the short description at the top of the repo):
+
+> NOIRBOX — movie ticket booking. React website, Java REST API and MySQL database.
+> One project for DBMS, Programming in Java and Front End Engineering-II.
+
+Suggested topics (keywords): `react`, `vite`, `java`, `jdbc`, `mysql`, `dbms`,
+`rest-api`, `college-project`, `cinema-booking`, `jest`

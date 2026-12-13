@@ -1,6 +1,6 @@
 # NOIRBOX — Java Application Report
 
-**Programming in Java (25CSE0202) — Continuous Evaluation 3: Project Milestone**
+**Programming in Java (25CSE0202) — Continuous Evaluation 4: Project Milestone**
 Semester III, Batch 2025, B.E. CSE
 
 | | |
@@ -184,8 +184,39 @@ Start `serve.bat` before opening the React website.
 | Console prototype with input validation | complete |
 | Reports + CSV export | complete |
 | Documentation and viva answers | `docs/` |
+| Test suite | complete — `java-app/run-tests.bat` (26 checks, all pass) |
 | Pending for submission | paste your own MySQL outputs/screenshots into the report, add name and roll number |
 
 Progress evidence: the folders `database/`, `java-app/src/`, `docs/` and the README
 files show the work done for this milestone; each class has a header comment explaining
 its purpose so the code can be walked through during the viva.
+
+## 8. Tests (Continuous Evaluation 4)
+
+The test suite needs no extra library. Every check prints `PASS` or `FAIL`, and the
+program exits with code 1 if any check fails, so the result is easy to show in the viva.
+
+```
+cd java-app
+run-tests.bat        (Windows)
+./run-tests.sh       (Linux / macOS / Git Bash)
+```
+
+| Group | What is checked | Why it matters |
+|---|---|---|
+| Seat validation | `A1`, `A12`, `J14` accepted; `A13`, `J15`, `K1`, `A0`, `a1`, empty text rejected | the API and the console use the same seat rules as the website |
+| JSON writer | quotes, backslash, newline, `null`, arrays, whole and decimal numbers | the website cannot read broken JSON |
+| Custom exceptions | message is kept and the type is checked | errors reach the user as clear text |
+
+Last run: **26 passed, 0 failed** (`RESULT: ALL TESTS PASSED`).
+
+### Rubric mapping — Continuous Evaluation 4 (25 marks)
+
+| Rubric line | Marks | Where it is shown |
+|---|---|---|
+| Functional completeness and integration | 7 | `run.bat` (console) and `serve.bat` (REST API) use the same `BookingService` |
+| Reliability, testing, code quality | 4 | `test/NoirboxTests.java`, `InputUtil` validation, custom exceptions |
+| GitHub, documentation, setup | 4 | `README.md` setup steps, this report, commits |
+| Demonstration and explanation | 4 | section 6 demo script |
+| Technical understanding and design | 4 | section 3 class structure, section 4 concept table |
+| Communication and individual understanding | 2 | `docs/Viva_QA.md` |
