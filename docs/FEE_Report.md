@@ -43,6 +43,15 @@ explained in `DBMS_Report.md` and `Java_Report.md`.
 Routes are nested inside one `Layout` (navbar + footer), so the top bar never
 re-mounts. The router is `react-router-dom` v7. An unknown URL goes back to `/`.
 
+**Figure 2.1 — the Movies page.** Poster grid, search box, four filters and the sort menu.
+
+![Movies page](screenshots/site-movies.png)
+
+**Figure 2.2 — the seat selection page.** 136 seats, live seat map, price per row
+(Premium 341, Executive 264, Normal 220) and the booking summary.
+
+![Seat selection page](screenshots/site-seats.png)
+
 ---
 
 ## 3. How the code is organised
