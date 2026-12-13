@@ -7,7 +7,7 @@ Semester III, Batch 2025, B.E. CSE
 |---|---|
 | **Project title** | NOIRBOX — Online Movie Ticket Booking System |
 | **Submitted By** | Devansh (2510991468), Ruhaan (2510990135), Bhavesh (2510990436), Keshav Gupta (2510990405) |
-| **Supervised by** | *(Faculty Name)* |
+| **Supervised by** | ______________________________ |
 | **Technology** | Java 17, JDBC, MySQL 8, (frontend: React + Vite) |
 | **Folder** | `java-app/` |
 
@@ -38,6 +38,40 @@ login (email) -> browse movies -> choose show by date -> see seat map and prices
 -> book seats -> view my bookings -> cancel a booking -> write a review -> reports
 ```
 
+### 1.1 Where the Java code sits in the project
+
+```
+                    VISITOR (web browser)
+                             |
+                             | picks a city, a movie, a show, the seats and pays
+                             v
+            +-------------------------------+
+            | REACT WEBSITE                 |   Front End part  (25CSE0203)
+            | Project-1-main/               |
+            | shows the pages, sends JSON   |
+            +---------------+---------------+
+                            |  HTTP request: /api/...
+                            v
+            +-------------------------------+
+            | JAVA API                      |   Java part  (25CSE0202)
+            | java-app/                     |
+            | checks the rules, saves data  |
+            +---------------+---------------+
+                            |  JDBC + SQL
+                            v
+            +-------------------------------+
+            | MYSQL DATABASE                |   DBMS part  (24CSE0209)
+            | database/  noirbox_db         |
+            | 12 tables, 3 views,           |
+            | 3 triggers, 8 routines        |
+            +-------------------------------+
+```
+
+**Figure 1.1 — how the three parts of the project are connected.**
+
+The Java program is the middle layer. It receives a request from the website or from the
+console, applies the business rules, and talks to MySQL only through JDBC.
+
 ## 2. Objectives and Scope
 
 | # | Objective | Measured by |
@@ -49,9 +83,9 @@ login (email) -> browse movies -> choose show by date -> see seat map and prices
 | 5 | Produce reports quickly | Streams/Collectors + thread pool + CSV export |
 | 6 | Keep the code explainable | small classes, no framework, plain JDBC |
 
-**Out of scope:** a web server or REST API, Spring Boot, real payments, authentication
-with passwords. The React frontend remains a self-contained demo; the Java application
-is the database-backed implementation of the same use cases.
+**Out of scope:** Spring Boot or any other framework, real payment gateways,
+password-based authentication. The React frontend stays a separate program; the Java
+application is the database-backed implementation of the same use cases.
 
 ## 3. Class and Package Structure
 
@@ -107,9 +141,9 @@ Main.bookTicket()
 
 ## 4. Mapping of Course Concepts
 
-| Java concept (CHO) | Where it is used |
-| HTTP handling / REST | `ApiServer` (routing, query/form parsing, JSON, 404/409/500) |
+| Java concept (CO) | Where it is used |
 |---|---|
+| HTTP handling / REST | `ApiServer` (routing, query/form parsing, JSON, 404/409/500) |
 | Classes, objects, constructors, encapsulation | `model/` classes with private fields and getters/setters |
 | Inheritance | `DataAccessException extends RuntimeException`, `BookingException extends Exception` |
 | Interfaces | `JdbcHelper.RowMapper<T>` (functional interface) |
@@ -168,21 +202,41 @@ serve.bat        HTTP API on port 8080 (noirbox.api.ApiMain)
 The scripts compile every file in `src` into `out` and start the chosen entry point.
 Start `serve.bat` before opening the React website.
 
-## 6. Demonstration Script for the Viva (5 minutes)
+## 6. How the Program Works
 
-1. Start the program — it prints the banner and `Connected to database: noirbox_db`.
-2. Log in with `aarav.sharma@example.com` (already in the sample data).
-3. Option **1 → 2**: list now-showing movies.
-4. Option **2**: choose movie id 1 and today's date — shows with theatre, format, price.
-5. Option **3**: enter a show id — the seat map marks booked seats, prices per category.
-6. Option **4**: book `H5,H6`, pay by UPI — booking confirmed with total.
-7. Option **5**: the new booking is listed. In MySQL, `SELECT seats_available ...` is 2 less.
-8. Option **6**: cancel that booking — seats return, `audit_log` has the entries.
-9. Option **8**: revenue, bookings per movie, top audience ratings, CSV file path.
-10. Option **9**: three threads try seat A1 — only one succeeds.
-11. Option **10**: run `sp_theatre_report('Mumbai')` to show cursor output from MySQL.
-12. Optional: start `serve.bat`, open the website, and book seats there — the same
-    `BookingService` transaction writes the rows you then show in MySQL Workbench.
+The console program is a menu loop. Every choice calls one service method:
+
+```
+Main.printMenu()
+   |
+   |-- 1..5  browse, shows, seat map, book, my bookings
+   |             |
+   |             v
+   |        BookingService / MovieDAO / ShowDAO
+   |             |
+   |             v
+   |        JdbcHelper.query() or update()  ->  PreparedStatement  ->  MySQL
+   |
+   |-- 6     cancel    -> BookingService.cancelBooking()  (one transaction)
+   |-- 7     review    -> ReviewDAO.insert()  (trigger sets the verdict)
+   |-- 8     reports   -> ReportService  (streams, CSV file, two threads)
+   |-- 9     race test -> SeatBookingSimulator  (three threads, one seat)
+   -- 10    cursors   -> StoredProcedureService  (CALL sp_theatre_report)
+```
+
+Every choice runs inside `try / catch`, so a wrong number or a taken seat prints a short
+message and the menu comes back. Starting `serve.bat` runs the same services behind the
+HTTP API: `ApiServer` reads the path, calls the same `BookingService`, and writes JSON.
+
+A booking therefore always follows one path:
+
+1. The user chooses a show and seats.
+2. `BookingService` opens one connection with `setAutoCommit(false)`.
+3. It locks the show row with `SELECT ... FOR UPDATE` and reads each price with
+`fn_seat_price`.
+4. It inserts the `booking` row, then one `booking_seat` row per seat.
+5. It commits, or it rolls back and throws `SeatUnavailableException` when a seat is
+already taken.
 
 ## 7. Current Status and Evidence
 
@@ -194,7 +248,7 @@ Start `serve.bat` before opening the React website.
 | Reports + CSV export | complete |
 | Documentation and viva answers | `docs/` |
 | Test suite | complete — `java-app/run-tests.bat` (26 checks, all pass) |
-| Pending for submission | paste your own MySQL outputs/screenshots into the report, add name and roll number |
+| Screenshots and figures | not used in this report; the evidence is the commands and the test output |
 
 Progress evidence: the folders `database/`, `java-app/src/`, `docs/` and the README
 files show the work done for this milestone; each class has a header comment explaining
@@ -218,7 +272,6 @@ run-tests.bat        (Windows)
 | Custom exceptions | message is kept and the type is checked | errors reach the user as clear text |
 
 Last run: **26 passed, 0 failed** (`RESULT: ALL TESTS PASSED`).
-
 ### Rubric mapping — Continuous Evaluation 4 (25 marks)
 
 | Rubric line | Marks | Where it is shown |
@@ -228,4 +281,4 @@ Last run: **26 passed, 0 failed** (`RESULT: ALL TESTS PASSED`).
 | GitHub, documentation, setup | 4 | `README.md` setup steps, this report, commits |
 | Demonstration and explanation | 4 | section 6 demo script |
 | Technical understanding and design | 4 | section 3 class structure, section 4 concept table |
-| Communication and individual understanding | 2 | `docs/Viva_QA.md` |
+| Communication and individual understanding | 2 | section 4 concept table and section 6, each member explains one package |

@@ -6,7 +6,7 @@ Semester III, Batch 2025, B.E. CSE
 | | |
 |---|---|
 | **Title of the Project** | NOIRBOX — Online Movie Ticket Booking System |
-| **Supervised By** | *(Faculty Name)* |
+| **Supervised By** | ______________________________ |
 | **Submitted By** | Devansh (2510991468), Ruhaan (2510990135), Bhavesh (2510990436), Keshav Gupta (2510990405) |
 | **Department** | Computer Science and Engineering |
 | **Institute** | Chitkara University Institute of Engineering and Technology, Chitkara University, Punjab |
@@ -47,7 +47,7 @@ review with a rating and tags, and the application shows an audience verdict for
 movie.
 
 The SQL in this report was executed on MySQL 8.0.46 (five files, in the order shown
-in section 10) before submission.
+in section 10), and the output of every use case is shown in section 6.
 
 The application already has a working React frontend (`Project-1-main/`). This report
 describes the **database layer** that stores exactly the same data: cities, theatres,
@@ -62,6 +62,40 @@ the same data model can be demonstrated directly in MySQL.
 - Implement the use cases of the application with SQL.
 - Automate business rules with stored procedures, functions, cursors and triggers.
 - Show transaction handling, concurrency control, indexing and access control.
+
+### 1.1 Where the database sits in the project
+
+```
+                    VISITOR (web browser)
+                             |
+                             | picks a city, a movie, a show, the seats and pays
+                             v
+            +-------------------------------+
+            | REACT WEBSITE                 |   Front End part  (25CSE0203)
+            | Project-1-main/               |
+            | shows the pages, sends JSON   |
+            +---------------+---------------+
+                            |  HTTP request: /api/...
+                            v
+            +-------------------------------+
+            | JAVA API                      |   Java part  (25CSE0202)
+            | java-app/                     |
+            | checks the rules, saves data  |
+            +---------------+---------------+
+                            |  JDBC + SQL
+                            v
+            +-------------------------------+
+            | MYSQL DATABASE                |   DBMS part  (24CSE0209)
+            | database/  noirbox_db         |
+            | 12 tables, 3 views,           |
+            | 3 triggers, 8 routines        |
+            +-------------------------------+
+```
+
+**Figure 1.1 — how the three parts of the project are connected.**
+
+The database is the last layer. It stores every row and it also enforces the rules that
+must never break: the seat price, the seat count and the one-seat-one-booking rule.
 
 ---
 
@@ -133,7 +167,7 @@ REVIEW (1) ──── tagged with ──── (M) REVIEW_TAG
   bookings of different shows, but only once per show (enforced by
   `UNIQUE(show_id, seat_no)`).
 
-### 3.3 Mermaid source (paste into <https://mermaid.live> and export as PNG for the report)
+### 3.3 Mermaid source of the E-R diagram
 
 ```mermaid
 erDiagram
@@ -408,7 +442,6 @@ mysql -u root -p --force --table noirbox_db < database/05_use_cases.sql
 Workbench also continues by itself, so UC13 and UC15 need no extra typing.
 
 The image files are in `docs/screenshots/`.
-
 **Figure 6.1 — UC1: movies now showing.**
 ![UC1 output](screenshots/UC01.png)
 
@@ -583,18 +616,30 @@ mysql -u root -p < database/05_use_cases.sql
 
 Or open each file in MySQL Workbench and press the lightning button, in the same order.
 
-Checklist for the demonstration (each line is one screenshot in the report):
+After the load, these 18 commands show where everything is stored. They are written in
+full, with the expected output, in `database/DBMS_DEMO_COMMANDS.md`:
 
-1. `SHOW TABLES;` — 12 tables.
-2. `DESC booking_seat;` — show the unique key and foreign keys.
-3. UC2 query — show listing.
-4. `CALL sp_book_ticket(...)` — booking with procedure.
-5. `SELECT seats_available FROM movie_show WHERE show_id = ...;` before/after — trigger.
-6. Second `CALL sp_book_ticket` with the same seats — error 1062, rollback.
-7. `CALL sp_theatre_report('Mumbai');` — cursor output.
-8. UC6 query — audience verdict.
-9. `EXPLAIN` — index usage.
-10. `SELECT * FROM audit_log;` — trigger evidence.
+| Step | Command | What it shows |
+|---|---|---|
+| 1–2 | `SHOW DATABASES;` `USE noirbox_db;` | the database exists |
+| 3 | `SHOW TABLES;` | the 12 tables |
+| 4 | `SHOW FULL TABLES WHERE Table_type = 'VIEW';` | the 3 views |
+| 5 | `SHOW TRIGGERS;` | the 3 triggers |
+| 6 | `SHOW PROCEDURE STATUS` / `SHOW FUNCTION STATUS` | the 8 routines |
+| 7 | `SHOW VARIABLES LIKE 'datadir';` | the folder on the disk that holds the table files |
+| 8 | `SELECT COUNT(*) ...` | the rows stored in each table |
+| 9–10 | `SELECT ... FROM city` ... `fn_seat_price(...)` | real rows, and the price from the function |
+| 11 | `CALL sp_book_ticket(...)` | one booking, the seat count down by 2, two audit rows |
+| 12 | `CALL sp_book_ticket(...)` with the same seat | error 1062 and a full rollback |
+| 13 | `CALL sp_cancel_booking(...)` | status `CANCELLED`, seats back, audit rows |
+| 14 | `START TRANSACTION; ... ROLLBACK;` | 1 row visible, 0 rows after the rollback |
+| 15 | `EXPLAIN SELECT ...` | `key = idx_show_movie_date` |
+| 16 | `SELECT * FROM v_...` | the output of the three views |
+| 17 | `CREATE USER` / `GRANT` / `REVOKE` | access control |
+| 18 | `mysqldump ... > backup.sql` | a backup file of the whole database |
+
+These commands leave the database as they found it: the booking of step 11 is the one
+cancelled in step 13.
 
 ---
 

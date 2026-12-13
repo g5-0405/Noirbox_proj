@@ -15,7 +15,7 @@ NOIRBOX is a cinema ticket booking system. A visitor picks a city, sees the movi
 running there, picks a show, picks seats on a seat map and pays. The booking is saved in
 the database and the visitor gets a ticket with a booking id. The visitor can open
 "My Bookings" to see the ticket again or to cancel it. After the film, the visitor can
-write a review with a rating from 1 to 5. The box office can see the bookings of a show,
+write a review with a rating from 1 to 10. The box office can see the bookings of a show,
 and the manager can read revenue and occupancy reports.
 
 ## What is special about it
@@ -59,15 +59,40 @@ testing and reports.
 ## How the parts work together
 
 ```
-React website  --HTTP/JSON-->  Java REST API  --JDBC/SQL-->  MySQL database
-Project-1-main/                java-app/                     database/
+                    VISITOR (web browser)
+                             |
+                             | picks a city, a movie, a show, the seats and pays
+                             v
+            +-------------------------------+
+            | REACT WEBSITE                 |   Front End part  (25CSE0203)
+            | Project-1-main/               |
+            | shows the pages, sends JSON   |
+            +---------------+---------------+
+                            |  HTTP request: /api/...
+                            v
+            +-------------------------------+
+            | JAVA API                      |   Java part  (25CSE0202)
+            | java-app/                     |
+            | checks the rules, saves data  |
+            +---------------+---------------+
+                            |  JDBC + SQL
+                            v
+            +-------------------------------+
+            | MYSQL DATABASE                |   DBMS part  (24CSE0209)
+            | database/  noirbox_db         |
+            | 12 tables, 3 views,           |
+            | 3 triggers, 8 routines        |
+            +-------------------------------+
 ```
 
-The website shows the pages and calls the API. The Java API holds the business rules and
-saves the data. The database stores the data and enforces the rules that must never
-break. A booking goes from the website to the API, and the API calls `sp_book_ticket` in
-the database. If a seat is already taken, the procedure rolls back and the API answers
-HTTP 409, so the website asks for other seats.
+One booking, in four steps:
+
+1. The visitor picks the seats. The website sends `POST /api/bookings`.
+2. The Java API checks the request and starts one transaction.
+3. The API calls `sp_book_ticket`. The database locks the show, saves the booking and
+the seats, and commits.
+4. The website shows the ticket. If a seat is already taken, the database rolls back and
+the API answers HTTP 409, so the website asks for other seats.
 
 ## Folders
 
@@ -98,7 +123,44 @@ npm run dev
 ```
 
 Open <http://localhost:5173>. The API answers on <http://localhost:8080/api/health>.
-The same commands work in the VS Code terminal.
+
+## Run it in VS Code from scratch
+
+1. Install **JDK 17**, **Node.js 24** and **MySQL 8**. Add `C:\Program Files\MySQL\MySQL
+Server 8.0\bin` to `PATH` so the `mysql` command works.
+2. In VS Code choose **File > Open Folder** and open the folder `noirbox_proj`.
+3. Install the VS Code extension **Extension Pack for Java** (it brings the Java
+language support, the debugger and the build tools).
+4. Open `java-app/config/db.properties` and set your own MySQL password.
+5. Load the database. In VS Code choose **Terminal > New Terminal** and run:
+
+   ```bash
+   mysql -u root -p < database/01_schema.sql
+   mysql -u root -p < database/02_triggers.sql
+   mysql -u root -p < database/03_sample_data.sql
+   mysql -u root -p < database/04_procedures_functions.sql
+   ```
+
+6. Install the website packages once: `cd Project-1-main && npm install`.
+7. Press **Ctrl+Shift+P**, type **Run Task** and pick one of these tasks:
+
+   | Task | What it does |
+   |---|---|
+   | `Java: run API` | starts the API on port 8080 |
+   | `Java: run console app` | starts the console menu |
+   | `Java: run tests` | runs the 26 Java checks |
+   | `Website: dev server` | starts the site on port 5173 |
+   | `Website: test` | runs the 20 website tests |
+   | `Website: build` | makes the production build |
+   | `Reports: build PDFs` | rebuilds the three report PDFs |
+
+8. Run `Java: run API` first, then `Website: dev server`, then open
+<http://localhost:5173>.
+
+The folder `.vscode/` holds the settings that make this work: the Java source folder, the
+output folder, the MySQL connector jar as a library, and the seven tasks above. The Java
+files also open and compile with the normal **Run** button, because `.vscode/settings.json`
+tells VS Code where the sources and the jar are.
 
 ---
 
@@ -138,7 +200,8 @@ The schema has **12 tables, 3 views and 6 indexes**.
 
 Rules: primary keys, foreign keys with `ON DELETE CASCADE` or `RESTRICT`, `UNIQUE`
 (email, movie slug, show + seat), `NOT NULL`, `CHECK` (rating 1–5, price above zero) and
-`DEFAULT`. The unique key `(show_id, seat_no)` is the rule that stops double booking.
+`DEFAULT`. The unique key `uq_seat_per_show` on `(show_id, seat_no)` is the rule that
+stops double booking.
 
 The three views are `v_show_details`, `v_movie_rating` and `v_booking_summary`. The six
 indexes cover the queries the site runs most. The tables are in **BCNF**: each table keeps
@@ -189,6 +252,7 @@ taken, it rolls back, so nothing is half-saved.
 |---|---|---|
 | CLO01 | DBMS basics, keys, E-R model | report sections 1–3, Part 2 case study |
 | CLO02 | SQL, joins, sub-queries, set operations, views, DCL | UC1–UC3, UC6–UC12, UC15, UC17 |
+| — | DCL and physical storage | `database/DBMS_DEMO_COMMANDS.md` steps 7, 17, 18 |
 | CLO03 | Dependencies and normalization | report section 5, "Tables and rules" above |
 | CLO04 | Procedures, functions, cursors, triggers | UC4, UC5, UC14, UC16, "Stored programs" |
 | CLO05 | Transactions, concurrency, indexing | UC13, UC17, `sp_book_ticket` |
@@ -199,6 +263,11 @@ taken, it rolls back, so nothing is half-saved.
 Run the four SQL files in the order in Part 1. The order matters: the triggers must
 exist before the sample data. `01_schema.sql` drops and rebuilds `noirbox_db`. The
 sample data loads **12 movies, 309 shows for three days, 3 bookings and 6 seats**.
+
+`database/DBMS_DEMO_COMMANDS.md` has the 18 commands to show the teacher, in order: the
+tables, the views, the triggers, the routines, where the files are stored on the disk,
+one real booking, the duplicate-seat error, the cancel, a rollback, `EXPLAIN`, the
+grants and a backup.
 
 ---
 
@@ -395,3 +464,5 @@ The Java API must run on port 8080 for the site to show live data.
 | `docs/FEE_Report.pdf` | pages, routing, state, API, forms, tests, deployment |
 | `docs/screenshots/` | 17 database outputs and 2 website screenshots |
 | `docs/build_reports_pdf.mjs` | rebuilds all three PDFs (`npm run reports`) |
+| `database/DBMS_DEMO_COMMANDS.md` | the database commands to show the teacher, in order |
+| `viva-prep/` | one short PDF per subject, to read before the viva (`npm run viva`) |

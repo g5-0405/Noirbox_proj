@@ -7,10 +7,10 @@ Semester III, Batch 2025, B.E. CSE
 |---|---|
 | **Project title** | NOIRBOX — Online Movie Ticket Booking |
 | **Folder** | `Project-1-main/` (React + Vite) |
-| **Live site** | <https://noirbox-cinema-g6br4p.freebuff.site> |
+| **Live site** | https://noirbox-cinema-g6br4p.freebuff.site |
 | **Backend** | Java API in `java-app/`, MySQL database in `database/` |
 | **Submitted By** | Devansh (2510991468), Ruhaan (2510990135), Bhavesh (2510990436), Keshav Gupta (2510990405) |
-| **Supervised By** | *(Faculty Name)* |
+| **Supervised By** | ______________________________ |
 
 **Team members**
 
@@ -33,8 +33,42 @@ NOIRBOX is the website that does this. A visitor opens the site, picks a city, b
 the movies, opens a show, clicks seats on a seat map, fills a small form and gets a
 booking id. He can then open **My Bookings** to see or cancel his tickets.
 
-This report explains the **front end** only. The database and the Java server are
-explained in `DBMS_Report.md` and `Java_Report.md`.
+This report explains the **front end**. The database and the Java server have their own
+reports.
+
+### 1.1 Where the website sits in the project
+
+```
+                    VISITOR (web browser)
+                             |
+                             | picks a city, a movie, a show, the seats and pays
+                             v
+            +-------------------------------+
+            | REACT WEBSITE                 |   Front End part  (25CSE0203)
+            | Project-1-main/               |
+            | shows the pages, sends JSON   |
+            +---------------+---------------+
+                            |  HTTP request: /api/...
+                            v
+            +-------------------------------+
+            | JAVA API                      |   Java part  (25CSE0202)
+            | java-app/                     |
+            | checks the rules, saves data  |
+            +---------------+---------------+
+                            |  JDBC + SQL
+                            v
+            +-------------------------------+
+            | MYSQL DATABASE                |   DBMS part  (24CSE0209)
+            | database/  noirbox_db         |
+            | 12 tables, 3 views,           |
+            | 3 triggers, 8 routines        |
+            +-------------------------------+
+```
+
+**Figure 1.1 — how the three parts of the project are connected.**
+
+The website is the first layer. It draws the pages, keeps a little state in the browser,
+and asks the Java API for data. It never talks to MySQL directly.
 
 ---
 
@@ -143,13 +177,14 @@ npm test
 | `src/__tests__/MovieCard.test.jsx` | Title, genres and language show; the card links to the right movie; verdict badge; "Soon" for unreleased films |
 | `src/__tests__/EmptyState.test.jsx` | Empty state text, call-to-action link, loading spinner label |
 
-Result on this machine: **12 tests passed, 0 failed**.
+Result on this machine: **3 suites, 20 tests passed, 0 failed**.
 
 These are the three test levels the syllabus asks for:
 
 - **Unit** — pure functions in `bookingUtils`.
-- **Component / integration** — `MovieCard` and `EmptyState` rendered with a router.
-- **Manual UI check** — the full booking flow, written in `SUBMISSION_CHECKLIST.md`.
+- **Component / integration** — `MovieCard` and `EmptyState` rendered inside a router.
+- **Manual UI check** — the eight pages are opened in the browser in the order of
+  section 2, from the home page to the confirmation page.
 
 ---
 
@@ -166,7 +201,7 @@ npm run build      # production files in dist/
 npm run preview    # check the production build on port 5173
 ```
 
-The live URL is <https://noirbox-cinema-g6br4p.freebuff.site>. Environment variable
+The live URL is https://noirbox-cinema-g6br4p.freebuff.site. Environment variable
 `VITE_API_URL` can point the build at another API.
 
 ---
@@ -179,16 +214,19 @@ The live URL is <https://noirbox-cinema-g6br4p.freebuff.site>. Environment varia
 | React architecture, routing, state | 10 | `App.jsx` routes, `Layout`, `AppContext`, controlled forms in `Checkout` and `LoginModal`, hooks |
 | REST integration and async states | 5 | `api.js`, loading/empty/error blocks on every page, polling hook |
 | Testing, code quality, GitHub, deployment | 7 | Jest + RTL tests, `npm test` passing, clean folders, commits, live URL, lazy loading |
-| Individual viva | 5 | `docs/Viva_QA.md`, this report, `SUBMISSION_CHECKLIST.md` demo script |
+| Individual viva | 5 | sections 2 to 5 of this report; each member explains one part of the code |
 
 ---
 
-## 9. What to say in 30 seconds
+## 9. Conclusion
 
-"The front end is a React single-page app. The router shows eight pages inside one
-layout. `api.js` is the only file that talks to the Java server, and it turns every
-failure into a message we can display. Data is fetched with `useEffect` and refreshed
-with a polling hook, so seats booked on one device disappear on another. Pages are
-lazy-loaded, filters use `useMemo`, and the price logic is a pure function that we test
-with Jest and React Testing Library. The site is built with Vite and deployed at the
-link above."
+The website is a React single-page application with eight pages inside one layout. The
+router loads each page only when it is needed. `api.js` is the only file that talks to
+the Java API, and it turns every failure into a message the page can show. The pages
+handle four states: loading, data, empty and error. Polling keeps the seat map fresh, so
+a seat booked on one device becomes occupied on another within five seconds. Forms are
+controlled and validate before they send a request. The logic is covered by 20 Jest
+tests, the production build is made with Vite, and the site is live at the URL above.
+
+The same build runs against the local Java API and against the deployed backend, because
+the API base URL comes from one environment variable.
