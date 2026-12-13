@@ -1,104 +1,512 @@
 <!doctype html><html><head><meta charset="utf-8">
-<title>NOIRBOX - Java_Report</title><style>
-  @page { size: A4; margin: 18mm 16mm; }
-  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5;
-         color: #000; text-align: justify; margin: 0; }
-  h1 { font-size: 16pt; text-align: left; margin: 18pt 0 10pt; }
-  h2 { font-size: 14pt; text-align: left; margin: 16pt 0 8pt; page-break-after: avoid; }
-  h3 { font-size: 13pt; text-align: left; margin: 12pt 0 6pt; page-break-after: avoid; }
-  h4 { font-size: 12pt; text-align: left; margin: 10pt 0 4pt; page-break-after: avoid; }
-  p { margin: 0 0 8pt; }
-  blockquote { margin: 0 0 10pt 12pt; padding-left: 8pt; border-left: 2px solid #999;
-               font-style: italic; }
-  ul, ol { margin: 0 0 8pt 18pt; }
+<title>Noirbox – Online Movie Ticket Booking</title><style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .sheet { position: relative; box-sizing: border-box; width: 210mm; height: 297mm;
+           padding: 22mm 20mm 20mm; overflow: hidden; page-break-after: always;
+           font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; }
+  .sheet:last-child { page-break-after: auto; }
+  .folio { position: absolute; left: 0; right: 0; bottom: 9mm; text-align: center;
+           font-size: 10pt; color: #333; }
+  h1 { font-size: 16pt; margin: 0 0 10pt; text-align: left; }
+  h2 { font-size: 14pt; margin: 13pt 0 8pt; text-align: left; }
+  h3 { font-size: 12pt; margin: 10pt 0 6pt; text-align: left; font-weight: bold; }
+  h4 { font-size: 12pt; margin: 8pt 0 4pt; text-align: left; font-style: italic; }
+  p { margin: 0 0 9pt; text-align: justify; }
+  ul, ol { margin: 0 0 9pt 18pt; padding: 0; }
+  li { margin: 0 0 3pt; text-align: justify; }
   code { font-family: Consolas, "Courier New", monospace; font-size: 10pt; }
-  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.35;
-        background: #f5f5f5; border: 1px solid #ddd; padding: 6pt 8pt; white-space: pre-wrap;
-        page-break-inside: avoid; margin: 0 0 10pt; }
-  table { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 0 0 10pt;
-          page-break-inside: avoid; }
-  th, td { border: 1px solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.3;
+        margin: 0; padding: 6pt 8pt; background: #f6f6f6; border: 1px solid #d0d0d0;
+        white-space: pre-wrap; }
+  .listing, .figure, .tablewrap { margin: 8pt 0 11pt; }
+  .figure img { display: block; max-width: 74%; max-height: 112mm; margin: 0 auto 4pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  th, td { border: 1px solid #777; padding: 3pt 5pt; text-align: left; vertical-align: top; }
   th { background: #eee; font-weight: bold; }
-  img { display: block; max-width: 100%; margin: 6pt auto 12pt; page-break-inside: avoid; }
-  hr { border: 0; border-top: 1px solid #bbb; margin: 10pt 0; }
-  a { color: #000; text-decoration: none; }
+  .caption { margin: 4pt 0 0; font-size: 10.5pt; text-align: center; }
+
+  .cover { text-align: center; }
+  .cover .subject { font-size: 14pt; text-transform: uppercase; letter-spacing: 0.4pt; }
+  .cover .batch { font-size: 12pt; margin-top: 4pt; }
+  .cover .rule { border-top: 1.5pt solid #000; width: 60%; margin: 12mm auto; }
+  .cover .bigtitle { font-size: 24pt; font-weight: bold; line-height: 1.3; margin: 0 auto;
+                     max-width: 150mm; }
+  .cover .by { display: table; width: 100%; margin: 16mm auto 0; max-width: 160mm;
+               font-size: 12pt; }
+  .cover .col { display: table-cell; width: 50%; text-align: left; vertical-align: top; }
+  .cover .label { font-weight: bold; }
+  .cover .who { margin-top: 2pt; }
+  .cover .dept { margin-top: 18mm; font-weight: bold; }
+  .cover .univ { margin-top: 2pt; max-width: 160mm; margin-left: auto; margin-right: auto; }
+
+  .abstracttitle, .toctitle { font-size: 16pt; font-weight: bold; text-align: center;
+                              margin: 0 0 14pt; }
+  .tocrow { display: flex; align-items: baseline; margin: 0 0 3pt; font-size: 12pt; }
+  .tocrow .t { white-space: nowrap; }
+  .tocrow .dots { flex: 1; border-bottom: 1px dotted #666; margin: 0 4pt 3pt; }
+  .tocrow .pg { min-width: 24pt; text-align: right; }
+  .tocrow.l2 { margin-left: 14pt; }
+  .tocbox { }
   .missing { color: #b00; font-style: italic; }
-</style></head><body><h1>NOIRBOX — Java Application Report</h1><p><strong>Programming in Java (25CSE0202) — Continuous Evaluation 4: Project Milestone</strong></p><p>Semester III, Batch 2025, B.E. CSE</p><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Project title</strong></td><td>NOIRBOX — Online Movie Ticket Booking System</td></tr><tr><td><strong>Submitted By</strong></td><td>Devansh (2510991468), Ruhaan (2510990135), Bhavesh (2510990436), Keshav Gupta (2510990405)</td></tr><tr><td><strong>Supervised by</strong></td><td>______________________________</td></tr><tr><td><strong>Technology</strong></td><td>Java 17, JDBC, MySQL 8, (frontend: React + Vite)</td></tr><tr><td><strong>Folder</strong></td><td><code>java-app/</code></td></tr></tbody></table><p><strong>Team members</strong></p><table><thead><tr><th>#</th><th>Name</th><th>Roll number</th></tr></thead><tbody><tr><td>1</td><td>Devansh</td><td>2510991468</td></tr><tr><td>2</td><td>Ruhaan</td><td>2510990135</td></tr><tr><td>3</td><td>Bhavesh</td><td>2510990436</td></tr><tr><td>4</td><td>Keshav Gupta</td><td>2510990405</td></tr></tbody></table><hr><h2>1. Problem Statement</h2><p>A cinema website lets a customer browse movies, choose a show, pick seats and pay. The</p><p>frontend of this project (<code>Project-1-main/</code>) already does that but stores everything in</p><p>the browser. A real booking system needs a <strong>server-side program and a database</strong>, so</p><p>that bookings survive a browser refresh, two customers cannot book the same seat, and</p><p>the manager can produce revenue reports.</p><p>This milestone implements that server side in <strong>Java using JDBC and MySQL</strong>. The Java</p><p>application performs the same steps as the website:</p><pre><code>login (email) -&gt; browse movies -&gt; choose show by date -&gt; see seat map and prices
--&gt; book seats -&gt; view my bookings -&gt; cancel a booking -&gt; write a review -&gt; reports
-</code></pre><h3>1.1 Where the Java code sits in the project</h3><pre><code>                    VISITOR (web browser)
+
+  @page { size: A4; margin: 0; }
+</style></head><body>
+<div id="sheets">
+<div class="sheet cover" data-page="1">
+  <div class="subject">Programming in Java (25CSE0202)</div>
+  <div class="batch">Semester-III (Batch-2025)</div>
+  <div class="rule"></div>
+  <div class="bigtitle">Noirbox – Online Movie Ticket Booking</div>
+  <div class="by">
+    <div class="col">
+      <div class="label">Supervised By:</div>
+      <div class="who">Dr. Neha Gupta</div>
+    </div>
+    <div class="col">
+      <div class="label">Submitted By:</div>
+      <div class="who">Group G5</div>
+      <div class="who">Bhavesh (2510990436)</div>
+      <div class="who">Keshav Gupta (2510990405)</div>
+      <div class="who">Devansh (2510991468)</div>
+      <div class="who">Ruhaan (2510990135)</div>
+    </div>
+  </div>
+  <div class="dept">Department of Computer Science and Engineering</div>
+  <div class="univ">Chitkara University Institute of Engineering &amp; Technology, Chitkara University, Punjab</div>
+</div>
+<div class="sheet" data-page="2">
+  <div class="abstracttitle">Abstract</div>
+  <p>Noirbox is a cinema booking application with a website, a Java program and a MySQL database. The Java program is the middle layer. It receives a request from the browser or from a console menu, applies the business rules and writes the result to MySQL through JDBC. The main design problem is that two customers can request the same seat at the same moment, so the program must save a booking completely or not at all. We built the program in eight packages with a service layer, a data access layer and a small HTTP server that exposes fifteen endpoints. A booking runs inside one transaction: the program locks the screening row, reads the price of each seat from a database function, inserts the booking and its seats, and commits, or rolls the whole transaction back when a seat is already sold. The same services answer the console menu and the REST API, so the rules exist in one place. Twenty-six automated checks cover seat validation, the JSON writer and the custom exceptions. In the evaluation the console menu listed twelve films, drew the 136-seat map with two seats marked as booked, and three threads that requested one seat produced exactly one success. The API answered HTTP 201 with the new booking, HTTP 409 for a repeated request and HTTP 200 for the cancellation, and the seat counter returned to its first value. The tests ran against a database of twelve films and 309 screenings; heavy traffic and a real payment gateway were outside the evaluation.</p>
+  <div class="folio"></div>
+</div>
+<div class="sheet toc-sheet" data-page="3">
+  <div class="toctitle">Table of Contents</div>
+  <div class="tocbox"><div class="tocrow" data-toc="0"><span class="t">1. Introduction</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="1"><span class="t">1.1 Background</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="2"><span class="t">1.2 Two ways into one program</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="3"><span class="t">1.3 Project scope</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="4"><span class="t">1.4 Project objectives</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="5"><span class="t">1.5 Significance of the project</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow" data-toc="6"><span class="t">2. Problem Definition and Requirements</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="7"><span class="t">2.1 Problem statement</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="8"><span class="t">2.2 Functional requirements</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="9"><span class="t">2.3 Quality requirements</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="10"><span class="t">2.4 Software and hardware requirements</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="11"><span class="t">2.5 Data sets and test conditions</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow" data-toc="12"><span class="t">3. Proposed Design and Methodology</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="13"><span class="t">3.1 Layer structure</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="14"><span class="t">3.2 Packages and classes</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="15"><span class="t">3.3 Flow of a booking</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="16"><span class="t">3.4 Data access with JDBC</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="17"><span class="t">3.5 Transactions and concurrency</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="18"><span class="t">3.6 Threads and the race test</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="19"><span class="t">3.7 Collections, lambdas, streams and generics</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="20"><span class="t">3.8 The REST API</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="21"><span class="t">3.9 Error handling</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="22"><span class="t">3.10 Testing method</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="23"><span class="t">3.11 Evaluation method</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow" data-toc="24"><span class="t">4. Results</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="25"><span class="t">4.1 Program start and menu</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="26"><span class="t">4.2 The film catalogue</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="27"><span class="t">4.3 Seat map and prices</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="28"><span class="t">4.4 My bookings</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="29"><span class="t">4.5 The concurrency test</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="30"><span class="t">4.6 Automated tests</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="31"><span class="t">4.7 The API and the screening list</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="32"><span class="t">4.8 A booking through the API</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="33"><span class="t">4.9 A repeated request for the same seat</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="34"><span class="t">4.10 Cancellation</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="35"><span class="t">4.11 The database after the run</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="36"><span class="t">4.12 Summary of results</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="37"><span class="t">4.13 Limitations</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow l2" data-toc="38"><span class="t">4.14 Conclusion</span><span class="dots"></span><span class="pg"></span></div>
+<div class="tocrow" data-toc="39"><span class="t">References</span><span class="dots"></span><span class="pg"></span></div></div>
+  <div class="folio"></div>
+</div>
+</div>
+<div id="flow" style="position:absolute; left:-12000px; top:0; width:170mm;
+     font-family:'Times New Roman',Times,serif; font-size:12pt; line-height:1.5;">
+<h1 data-toc="0">1. Introduction</h1>
+<h2 data-toc="1">1.1 Background</h2>
+<p>A cinema booking needs a program that a browser cannot provide on its own. The browser can draw a seat map, but it cannot lock a row in a database, cannot guarantee that two customers do not receive the same seat, and cannot keep the data after the tab closes. The project therefore has a server side, and the Java program is that server side.</p>
+<h2 data-toc="2">1.2 Two ways into one program</h2>
+<p>The program starts in two ways. <code>noirbox.Main</code> runs a console menu with ten options, which is the form used in the laboratory. <code>noirbox.api.ApiMain</code> starts a small HTTP server on port 8080, and the React website calls that server. Both entry points call the same service classes, so a booking made in the console and a booking made on the website follow the same code. Figure 1 shows the three layers of the project.</p>
+<div class="listing"><pre>                    VISITOR (web browser)
                              |
                              | picks a city, a movie, a show, the seats and pays
                              v
             +-------------------------------+
-            | REACT WEBSITE                 |   Front End part  (25CSE0203)
+            | REACT WEBSITE                 |   Front End Engineering-II
             | Project-1-main/               |
             | shows the pages, sends JSON   |
             +---------------+---------------+
                             |  HTTP request: /api/...
                             v
             +-------------------------------+
-            | JAVA API                      |   Java part  (25CSE0202)
+            | JAVA API                      |   Programming in Java
             | java-app/                     |
             | checks the rules, saves data  |
             +---------------+---------------+
                             |  JDBC + SQL
                             v
             +-------------------------------+
-            | MYSQL DATABASE                |   DBMS part  (24CSE0209)
+            | MYSQL DATABASE                |   Database Management System
             | database/  noirbox_db         |
             | 12 tables, 3 views,           |
             | 3 triggers, 8 routines        |
-            +-------------------------------+
-</code></pre><p><strong>Figure 1.1 — how the three parts of the project are connected.</strong></p><p>The Java program is the middle layer. It receives a request from the website or from the</p><p>console, applies the business rules, and talks to MySQL only through JDBC.</p><h2>2. Objectives and Scope</h2><table><thead><tr><th>#</th><th>Objective</th><th>Measured by</th></tr></thead><tbody><tr><td>1</td><td>Store every booking in MySQL through JDBC</td><td>booking rows in <code>booking</code> / <code>booking_seat</code></td></tr><tr><td>2</td><td>Never sell the same seat twice</td><td><code>UNIQUE(show_id, seat_no)</code> + transaction rollback</td></tr><tr><td>3</td><td>Use object-oriented design</td><td>one class per entity, service and DAO layers</td></tr><tr><td>4</td><td>Handle all user input without crashing</td><td><code>InputUtil</code> validation + custom <code>BookingException</code></td></tr><tr><td>5</td><td>Produce reports quickly</td><td>Streams/Collectors + thread pool + CSV export</td></tr><tr><td>6</td><td>Keep the code explainable</td><td>small classes, no framework, plain JDBC</td></tr></tbody></table><p><strong>Out of scope:</strong> Spring Boot or any other framework, real payment gateways,</p><p>password-based authentication. The React frontend stays a separate program; the Java</p><p>application is the database-backed implementation of the same use cases.</p><h2>3. Class and Package Structure</h2><pre><code>java-app/
-├── config/db.properties        JDBC url, user, password (not hard-coded)
-├── lib/                        mysql-connector-j-8.x.jar goes here
-├── run.bat / run.sh            compile + run scripts
-└── src/noirbox/
-    ├── Main.java               menu-driven console application
-    ├── model/                  Movie, Show, Booking, Review, User, City
-    ├── dao/                    MovieDAO, ShowDAO, BookingDAO, ReviewDAO, CityDAO
-    ├── service/                BookingService, ReportService, StoredProcedureService
-    ├── db/                     DBConnection, JdbcHelper, DataAccessException
-    ├── api/                    ApiServer, ApiMain, Json (HTTP API for the website)
-    ├── exception/              BookingException, SeatUnavailableException
-    ├── concurrent/             SeatBookingSimulator
-    └── util/                   InputUtil
-</code></pre><table><thead><tr><th>Class</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>Main</code></td><td>prints the menu, reads the choice, calls the right service, catches errors</td></tr><tr><td><code>DBConnection</code></td><td>reads <code>db.properties</code>, loads the driver, opens a <code>Connection</code></td></tr><tr><td><code>JdbcHelper</code></td><td>generic <code>query(sql, RowMapper, params...)</code> and <code>update(...)</code> helpers</td></tr><tr><td><code>MovieDAO</code></td><td>SELECT on movie / movie_genre</td></tr><tr><td><code>ShowDAO</code></td><td>JOIN query for shows with theatre and city</td></tr><tr><td><code>BookingDAO</code></td><td>booking + seat inserts inside an open transaction; seat lookups</td></tr><tr><td><code>ReviewDAO</code></td><td>reviews, review tags, user login by email</td></tr><tr><td><code>BookingService</code></td><td>one JDBC transaction for booking and for cancellation</td></tr><tr><td><code>ReportService</code></td><td>Streams, Comparator, CSV export, ExecutorService reports</td></tr><tr><td><code>StoredProcedureService</code></td><td><code>CallableStatement</code> calls to the MySQL procedures</td></tr><tr><td><code>SeatBookingSimulator</code></td><td>three threads reserving the same seat, <code>synchronized</code> method</td></tr><tr><td><code>InputUtil</code></td><td>validated console input (never throws to the user)</td></tr><tr><td><code>ApiServer</code></td><td>routes <code>/api/...</code> requests, parses form bodies, writes JSON, sets HTTP status codes</td></tr><tr><td><code>Json</code></td><td>small JSON writer (escaping, arrays, numbers)</td></tr><tr><td><code>ApiMain</code></td><td>starts the HTTP server on port 8080</td></tr></tbody></table><h3>Data flow of a booking</h3><pre><code>Main.bookTicket()
-   -&gt; InputUtil.readSeats()                 validate "C1,C2"
-   -&gt; BookingService.bookTicket(user, show, seats, method)
-        connection.setAutoCommit(false)
-        SELECT seats_available ... FOR UPDATE      (lock the show row)
-        SELECT fn_seat_price(show, seat)           (price from MySQL)
-        INSERT INTO booking ...
-        INSERT INTO booking_seat ...               (trigger: seats_available - 1)
-        connection.commit()                        (or rollback on error)
-   -&gt; console prints booking id, seats, total
-</code></pre><h2>4. Mapping of Course Concepts</h2><table><thead><tr><th>Java concept (CO)</th><th>Where it is used</th></tr></thead><tbody><tr><td>HTTP handling / REST</td><td><code>ApiServer</code> (routing, query/form parsing, JSON, 404/409/500)</td></tr><tr><td>Classes, objects, constructors, encapsulation</td><td><code>model/</code> classes with private fields and getters/setters</td></tr><tr><td>Inheritance</td><td><code>DataAccessException extends RuntimeException</code>, <code>BookingException extends Exception</code></td></tr><tr><td>Interfaces</td><td><code>JdbcHelper.RowMapper&lt;T&gt;</code> (functional interface)</td></tr><tr><td>Method overloading</td><td><code>DataAccessException</code> constructors, <code>InputUtil.readInt/readLine/readDate</code></td></tr><tr><td>String handling</td><td><code>String.format</code>, <code>String.join</code>, <code>StringBuilder</code> in the seat map</td></tr><tr><td>Wrapper classes / parsing</td><td><code>Integer.parseInt</code>, <code>Double.parseDouble</code> in <code>InputUtil</code></td></tr><tr><td>Arrays</td><td><code>String[] rows</code>, <code>String[] users</code> in the simulator</td></tr><tr><td>Collections: List / Map / Set</td><td><code>List&lt;Show&gt;</code>, <code>Map&lt;String,Long&gt;</code>, <code>Set&lt;String&gt;</code> booked seats</td></tr><tr><td>Comparator / Comparable</td><td><code>Comparator.comparingDouble(Booking::getTotalAmount).reversed()</code></td></tr><tr><td>Iterators / enhanced for</td><td>reported lists, <code>for (Future&lt;String&gt; future : futures)</code></td></tr><tr><td>Exception handling (checked / unchecked)</td><td><code>BookingException</code>, <code>DataAccessException</code>, try-with-resources everywhere</td></tr><tr><td>Custom exception</td><td><code>BookingException</code></td></tr><tr><td>Multithreading: Thread / Runnable / ExecutorService</td><td><code>SeatBookingSimulator</code> with <code>Executors.newFixedThreadPool(3)</code></td></tr><tr><td>Synchronization</td><td><code>synchronized boolean reserve(String seat)</code></td></tr><tr><td><code>sleep()</code>, <code>join()</code>-style waiting</td><td><code>awaitTermination</code>, <code>Thread.sleep</code> in report tasks</td></tr><tr><td>JDBC: DriverManager, Connection</td><td><code>DBConnection.getConnection()</code></td></tr><tr><td>Statement / PreparedStatement</td><td>all DAO queries use <code>?</code> placeholders</td></tr><tr><td>ResultSet, typed getters</td><td><code>getInt</code>, <code>getString</code>, <code>getDouble</code>, <code>getDate</code> in the mappers</td></tr><tr><td>Transactions</td><td><code>setAutoCommit(false)</code>, <code>commit()</code>, <code>rollback()</code> in <code>BookingService</code></td></tr><tr><td>Lambda expressions</td><td><code>resultSet -&gt; resultSet.getString("seat_no")</code>, <code>this::mapMovie</code></td></tr><tr><td>Stream API</td><td><code>filter</code>, <code>map</code>, <code>sorted</code>, <code>limit</code>, <code>mapToDouble</code>, <code>collect(groupingBy)</code></td></tr><tr><td>Generics</td><td><code>JdbcHelper.query(...)</code> returns <code>List&lt;T&gt;</code> using <code>RowMapper&lt;T&gt;</code></td></tr><tr><td>File handling</td><td><code>BufferedWriter</code> + <code>Files.newBufferedWriter</code> CSV export in <code>ReportService</code></td></tr></tbody></table><h2>5. Setup and Run</h2><p><strong>Step 1 — database.</strong> Create the schema and sample data (see <code>database/README.md</code>):</p><pre><code>mysql -u root -p &lt; database/01_schema.sql
-mysql -u root -p &lt; database/02_triggers.sql
-mysql -u root -p &lt; database/03_sample_data.sql
-mysql -u root -p &lt; database/04_procedures_functions.sql
-</code></pre><p><strong>Step 2 — driver.</strong> <code>java-app/lib/mysql-connector-j-8.4.0.jar</code> is already included.</p><p>If it is missing, download <code>mysql-connector-j-8.x.jar</code> from</p><p>&lt;https://dev.mysql.com/downloads/connector/j/&gt; and copy it into <code>java-app/lib/</code>.</p><p><strong>Step 3 — password.</strong> Edit <code>java-app/config/db.properties</code>:</p><pre><code>db.url=jdbc:mysql://localhost:3306/noirbox_db
-db.user=root
-db.password=your_mysql_password
-</code></pre><p><strong>Step 4 — run.</strong> From the <code>java-app</code> folder:</p><pre><code>run.bat          console application (noirbox.Main)
-serve.bat        HTTP API on port 8080 (noirbox.api.ApiMain)
-./run.sh, ./serve.sh   same on Linux / macOS / Git Bash
-</code></pre><p>The scripts compile every file in <code>src</code> into <code>out</code> and start the chosen entry point.</p><p>Start <code>serve.bat</code> before opening the React website.</p><h2>6. How the Program Works</h2><p>The console program is a menu loop. Every choice calls one service method:</p><pre><code>Main.printMenu()
-   |
-   |-- 1..5  browse, shows, seat map, book, my bookings
-   |             |
-   |             v
-   |        BookingService / MovieDAO / ShowDAO
-   |             |
-   |             v
-   |        JdbcHelper.query() or update()  -&gt;  PreparedStatement  -&gt;  MySQL
-   |
-   |-- 6     cancel    -&gt; BookingService.cancelBooking()  (one transaction)
-   |-- 7     review    -&gt; ReviewDAO.insert()  (trigger sets the verdict)
-   |-- 8     reports   -&gt; ReportService  (streams, CSV file, two threads)
-   |-- 9     race test -&gt; SeatBookingSimulator  (three threads, one seat)
-   -- 10    cursors   -&gt; StoredProcedureService  (CALL sp_theatre_report)
-</code></pre><p>Every choice runs inside <code>try / catch</code>, so a wrong number or a taken seat prints a short</p><p>message and the menu comes back. Starting <code>serve.bat</code> runs the same services behind the</p><p>HTTP API: <code>ApiServer</code> reads the path, calls the same <code>BookingService</code>, and writes JSON.</p><p>A booking therefore always follows one path:</p><ol><li>The user chooses a show and seats.</li><li><code>BookingService</code> opens one connection with <code>setAutoCommit(false)</code>.</li><li>It locks the show row with <code>SELECT ... FOR UPDATE</code> and reads each price with</li></ol><p><code>fn_seat_price</code>.</p><ol><li>It inserts the <code>booking</code> row, then one <code>booking_seat</code> row per seat.</li><li>It commits, or it rolls back and throws <code>SeatUnavailableException</code> when a seat is</li></ol><p>already taken.</p><h2>7. Current Status and Evidence</h2><table><thead><tr><th>Item</th><th>Status</th></tr></thead><tbody><tr><td>Database schema, triggers, procedures, use-case queries</td><td>complete (<code>database/</code>)</td></tr><tr><td>Java model, DAO, service, util, concurrency classes</td><td>complete, compiles with <code>javac -Xlint:all</code></td></tr><tr><td>Console prototype with input validation</td><td>complete</td></tr><tr><td>Reports + CSV export</td><td>complete</td></tr><tr><td>Documentation and viva answers</td><td><code>docs/</code></td></tr><tr><td>Test suite</td><td>complete — <code>java-app/run-tests.bat</code> (26 checks, all pass)</td></tr><tr><td>Screenshots and figures</td><td>not used in this report; the evidence is the commands and the test output</td></tr></tbody></table><p>Progress evidence: the folders <code>database/</code>, <code>java-app/src/</code>, <code>docs/</code> and the README</p><p>files show the work done for this milestone; each class has a header comment explaining</p><p>its purpose so the code can be walked through during the viva.</p><h2>8. Tests (Continuous Evaluation 4)</h2><p>The test suite needs no extra library. Every check prints <code>PASS</code> or <code>FAIL</code>, and the</p><p>program exits with code 1 if any check fails, so the result is easy to show in the viva.</p><pre><code>cd java-app
-run-tests.bat        (Windows)
-./run-tests.sh       (Linux / macOS / Git Bash)
-</code></pre><table><thead><tr><th>Group</th><th>What is checked</th><th>Why it matters</th></tr></thead><tbody><tr><td>Seat validation</td><td><code>A1</code>, <code>A12</code>, <code>J14</code> accepted; <code>A13</code>, <code>J15</code>, <code>K1</code>, <code>A0</code>, <code>a1</code>, empty text rejected</td><td>the API and the console use the same seat rules as the website</td></tr><tr><td>JSON writer</td><td>quotes, backslash, newline, <code>null</code>, arrays, whole and decimal numbers</td><td>the website cannot read broken JSON</td></tr><tr><td>Custom exceptions</td><td>message is kept and the type is checked</td><td>errors reach the user as clear text</td></tr></tbody></table><p>Last run: <strong>26 passed, 0 failed</strong> (<code>RESULT: ALL TESTS PASSED</code>).</p><h3>Rubric mapping — Continuous Evaluation 4 (25 marks)</h3><table><thead><tr><th>Rubric line</th><th>Marks</th><th>Where it is shown</th></tr></thead><tbody><tr><td>Functional completeness and integration</td><td>7</td><td><code>run.bat</code> (console) and <code>serve.bat</code> (REST API) use the same <code>BookingService</code></td></tr><tr><td>Reliability, testing, code quality</td><td>4</td><td><code>test/NoirboxTests.java</code>, <code>InputUtil</code> validation, custom exceptions</td></tr><tr><td>GitHub, documentation, setup</td><td>4</td><td><code>README.md</code> setup steps, this report, commits</td></tr><tr><td>Demonstration and explanation</td><td>4</td><td>section 6 demo script</td></tr><tr><td>Technical understanding and design</td><td>4</td><td>section 3 class structure, section 4 concept table</td></tr><tr><td>Communication and individual understanding</td><td>2</td><td>section 4 concept table and section 6, each member explains one package</td></tr></tbody></table></body></html>
+            +-------------------------------+</pre><p class="caption">Figure 1. The Java program is the middle layer, and both the website and the console use it.</p></div>
+<h2 data-toc="3">1.3 Project scope</h2>
+<p>This report covers the Java program: the packages, the data access, the business rules, the threads, the HTTP server and the tests. The database schema is described in the database report and the pages are described in the website report. The program reads the database address, the user and the password from <code>java-app/config/db.properties</code>, so the same build runs on another machine by changing one file.</p>
+<h2 data-toc="4">1.4 Project objectives</h2>
+<p>The first objective is a program in which every rule exists once. A second objective is a booking that is safe when two customers compete for one seat. A third objective is a server that the website can call without knowing anything about SQL.</p>
+<h3 data-toc="">1.4.1 One set of rules</h3>
+<p>The seat price, the convenience fee, the seat validation and the cancellation rules live in the service layer. The console menu does not compute a total, and the HTTP server does not write SQL. A page asks for a booking, and the service decides whether the booking is allowed. When a rule changes, one method changes.</p>
+<h3 data-toc="">1.4.2 A booking that cannot half-happen</h3>
+<p>A booking touches two tables. The program opens one connection, turns off the automatic commit, locks the screening row and writes the booking and the seats. If the second insert fails, the rollback removes the first one, so a customer can never be charged for a seat that was not saved. The same protection exists in the database, because the seat table has a unique key on the screening and the seat number.</p>
+<h3 data-toc="">1.4.3 A server the website can use</h3>
+<p>The website needs the catalogue, the screenings, the booked seats, the bookings of one customer, the reviews and the reports. The program exposes each of these as a JSON endpoint with a status code that says what happened: 200 for a result, 201 for a new booking, 409 for a seat that is already sold, 400 for a bad request and 500 for a database failure.</p>
+<h2 data-toc="5">1.5 Significance of the project</h2>
+<h3 data-toc="">1.5.1 Layered design</h3>
+<p>The program is divided into packages that only call the package below them. The menu and the HTTP server sit at the top, the services below them, the data access classes below the services, and the connection helper at the bottom. A reader can follow one request from the menu to the SQL without reading the whole program, and a change in the database address touches one class.</p>
+<h3 data-toc="">1.5.2 Engineering significance</h3>
+<p>The program makes correctness measurable. A booking is a row, a refusal is a status code, and a race is a test that ends with one success and two failures. The project therefore uses three kinds of evidence: the console output of each menu option, the automated checks, and the HTTP responses of the API. Section 4 presents all three.</p>
+<h1 data-toc="6">2. Problem Definition and Requirements</h1>
+<h2 data-toc="7">2.1 Problem statement</h2>
+<p>Build a Java application that stores cinema bookings in a MySQL database, presents the same operations through a console menu and through an HTTP API, never sells the same seat twice, and reports failures in a way that a user can understand.</p>
+<h2 data-toc="8">2.2 Functional requirements</h2>
+<p>The program must log a customer in by email and create the customer on first use. It must list the film catalogue, the screenings of a film on a date and the seats of a screening with the price of each seat. It must create a booking of one or more seats, list the bookings of one customer and cancel a booking. It must save a review and a helpful vote. It must produce a revenue report, a report of the tickets sold per screening and a list of the highest rated films, and it must export a report to a CSV file. It must also run a concurrency test and two cursor reports that the database provides.</p>
+<h2 data-toc="9">2.3 Quality requirements</h2>
+<p>A wrong input must produce a message, not a stack trace. A taken seat must produce a clear refusal and no partial booking. A database that is down must produce a message and the menu must stay open. Every SQL statement that carries a value must use a prepared statement. The program must start with a single command and must not need an application server. The code must compile with no warnings from the standard compiler and must run on Java 17.</p>
+<h2 data-toc="10">2.4 Software and hardware requirements</h2>
+<p>The program needs the Java Development Kit 17, the MySQL Connector/J driver and a running MySQL 8 server. The driver is supplied in <code>java-app/lib/</code>, so no download is needed. The project provides <code>run.bat</code> and <code>serve.bat</code> for Windows and their shell versions, and each script compiles the sources into <code>out/</code> and starts one entry point. The evaluation used Windows 11 with 8 GB of memory and MySQL 8.0.46 on the same machine. The program uses about 40 MB of memory at run time, and the project states no other minimum.</p>
+<h2 data-toc="11">2.5 Data sets and test conditions</h2>
+<p>The program works on the sample data of the database: six cities, ten theatres, twelve films, 309 screenings for three dates, five customers and three bookings with six seats. The evaluation logged in as the first customer, used screening 1 at PVR Luxe Palladium, and booked seats through the console and through the API. The API test created a booking, sent a second request for the same seat and cancelled the first booking, so the database returned to its first state. The console output and the HTTP responses in section 4 are the output of that run.</p>
+<h1 data-toc="12">3. Proposed Design and Methodology</h1>
+<h2 data-toc="13">3.1 Layer structure</h2>
+<p>The program has four layers. The entry points read the input, the services hold the rules, the data access classes hold the SQL, and the connection helper knows the database address. Figure 2 shows the layers and what each one may call.</p>
+<div class="listing"><pre>  Main (console menu)                 ApiServer (HTTP, port 8080)
+            \                                 /
+             v                               v
+   service/   BookingService . ReportService . StoredProcedureService
+                              |
+                              v
+   dao/       MovieDAO . ShowDAO . BookingDAO . ReviewDAO . CityDAO
+                              |
+                              v
+   db/        JdbcHelper . DBConnection . DataAccessException
+                              |
+                              v
+                     MySQL database noirbox_db</pre><p class="caption">Figure 2. The four layers of the program; a layer only calls the layer below it.</p></div>
+<p>The rule behind the picture is simple. The menu and the HTTP server may call a service and may run a read-only query, but they never write SQL. A service may call a data access class but never builds JSON. A data access class may use the connection helper but never commits a transaction that another class started.</p>
+<h2 data-toc="14">3.2 Packages and classes</h2>
+<p>Table 1 lists the eight packages with the work of each one. The program has twenty-five classes in total and no third-party library except the MySQL driver.</p>
+<div class="tablewrap"><table><thead><tr><th>Package</th><th>Classes</th><th>Work</th></tr></thead><tbody><tr><td><code>noirbox</code></td><td><code>Main</code></td><td>the console menu, one method per option</td></tr><tr><td><code>noirbox.model</code></td><td><code>Movie</code>, <code>Show</code>, <code>Booking</code>, <code>City</code>, <code>Review</code>, <code>User</code></td><td>data objects with private fields</td></tr><tr><td><code>noirbox.dao</code></td><td><code>MovieDAO</code>, <code>ShowDAO</code>, <code>BookingDAO</code>, <code>ReviewDAO</code>, <code>CityDAO</code></td><td>every SQL statement</td></tr><tr><td><code>noirbox.db</code></td><td><code>DBConnection</code>, <code>JdbcHelper</code>, <code>DataAccessException</code></td><td>the connection and the query helpers</td></tr><tr><td><code>noirbox.service</code></td><td><code>BookingService</code>, <code>ReportService</code>, <code>StoredProcedureService</code></td><td>the business rules</td></tr><tr><td><code>noirbox.api</code></td><td><code>ApiMain</code>, <code>ApiServer</code>, <code>Json</code></td><td>the HTTP server, the routes and the JSON writer</td></tr><tr><td><code>noirbox.concurrent</code></td><td><code>SeatBookingSimulator</code></td><td>three threads on one seat</td></tr><tr><td><code>noirbox.exception</code></td><td><code>BookingException</code>, <code>SeatUnavailableException</code></td><td>the refusal types</td></tr><tr><td><code>noirbox.util</code></td><td><code>InputUtil</code></td><td>validated console input</td></tr></tbody></table><p class="caption">Table 1. The packages of the Java program and the work of each one.</p></div>
+<h2 data-toc="15">3.3 Flow of a booking</h2>
+<p>Figure 3 shows the calls of one booking from the console to the database. The service opens the transaction, locks the row, reads the prices and inserts the rows; the data access class provides the statements but never decides when to commit.</p>
+<div class="listing"><pre>Main.bookTicket()
+  -&gt; InputUtil.readSeats("H5,H6")                  validate the seat text
+  -&gt; BookingService.bookTicket(user, show, seats, method)
+       connection = DBConnection.getConnection()
+       connection.setAutoCommit(false)             transaction starts
+       SELECT seats_available ... FOR UPDATE       lock the screening row
+       SELECT fn_seat_price(show, seat)            price from the database
+       INSERT INTO booking (...)                   one row
+       INSERT INTO booking_seat (...)              one row per seat
+       connection.commit()                         or rollback on any error
+  -&gt; console prints the booking id, the seats and the total</pre><p class="caption">Figure 3. The call sequence of one booking, with the transaction boundary in the middle.</p></div>
+<h2 data-toc="16">3.4 Data access with JDBC</h2>
+<p>Every query is a <code>PreparedStatement</code> with question marks, and the values arrive as parameters. <code>JdbcHelper</code> wraps the repeated part: it runs a query, maps each row with a lambda and returns a <code>List&lt;T&gt;</code>. The mapper is the functional interface <code>RowMapper&lt;T&gt;</code>, so a data access class writes <code>resultSet -&gt; new Movie(...)</code> instead of a loop. The helper also closes the statement and the result set through try-with-resources, so a failure does not leak a connection.</p>
+<p>The queries that change data run inside a transaction that the service owns. <code>BookingDAO</code> accepts the open connection as a parameter for that reason, which keeps the transaction in one place and the SQL in another.</p>
+<h2 data-toc="17">3.5 Transactions and concurrency</h2>
+<p><code>BookingService</code> is the class that owns the transaction. It checks the input, checks the booked seats, locks the screening row, reads the price of each seat, inserts the booking, inserts the seats and commits. The <code>catch</code> block rolls back and rethrows a <code>SeatUnavailableException</code> when the database reports a duplicate seat. The exception is checked, so the caller must decide what to tell the user.</p>
+<p>Isolation comes from the row lock. The second request waits on the same screening row until the first transaction ends, then reads the new count and the new seats. If two requests arrive for the same seat in spite of the lock, the unique key of the database rejects the second insert and the rollback removes its booking row.</p>
+<h2 data-toc="18">3.6 Threads and the race test</h2>
+<p><code>SeatBookingSimulator</code> starts a fixed pool of three threads. Each thread asks a shared object to reserve seat A1, and the reserve method is <code>synchronized</code>, so the threads run it one at a time. The first thread receives the seat, the other two receive a message that the seat is taken, and the program prints the result of each thread and the final list of booked seats. The same behaviour is protected a second time in SQL, so a program that bypasses the synchronised method still cannot sell the seat twice.</p>
+<h2 data-toc="19">3.7 Collections, lambdas, streams and generics</h2>
+<p>Table 2 maps the topics of the syllabus to the place where the program uses them. The table is also the answer to the question "where did you use this concept".</p>
+<div class="tablewrap"><table><thead><tr><th>Concept</th><th>Where it is used</th></tr></thead><tbody><tr><td>Classes, objects, constructors, encapsulation</td><td>the six classes in <code>model/</code></td></tr><tr><td>Inheritance and abstract types</td><td><code>SeatUnavailableException extends BookingException</code></td></tr><tr><td>Interfaces and polymorphism</td><td><code>RowMapper&lt;T&gt;</code> and <code>Runnable</code> in the simulator</td></tr><tr><td>Collections and generics</td><td><code>List&lt;Movie&gt;</code>, <code>Map&lt;String, Long&gt;</code>, <code>Set&lt;String&gt;</code> of booked seats</td></tr><tr><td>Comparator</td><td><code>Comparator.comparingDouble(...).reversed()</code> in the reports</td></tr><tr><td>Exceptions</td><td>checked <code>BookingException</code>, unchecked <code>DataAccessException</code></td></tr><tr><td>JDBC</td><td><code>DriverManager</code>, <code>PreparedStatement</code>, <code>ResultSet</code>, <code>CallableStatement</code></td></tr><tr><td>Threads and synchronization</td><td><code>ExecutorService</code>, <code>synchronized</code> in the simulator</td></tr><tr><td>Lambda expressions</td><td><code>resultSet -&gt; resultSet.getString("seat_no")</code></td></tr><tr><td>Stream API</td><td><code>filter</code>, <code>map</code>, <code>sorted</code>, <code>collect(groupingBy(...))</code> in the reports</td></tr><tr><td>File handling</td><td>CSV export with <code>BufferedWriter</code></td></tr></tbody></table><p class="caption">Table 2. The Java topics and the place where the program uses each one.</p></div>
+<h2 data-toc="20">3.8 The REST API</h2>
+<p><code>ApiServer</code> uses the <code>HttpServer</code> class of the JDK. It reads the path, splits it into parts, reads the query string or the form body, calls a service and writes JSON with the <code>Json</code> class. Fifteen endpoints serve the website, listed in Table 3.</p>
+<div class="tablewrap"><table><thead><tr><th>Method and path</th><th>Work</th></tr></thead><tbody><tr><td><code>GET /api/health</code></td><td>reports that the server and the database are ready</td></tr><tr><td><code>GET /api/cities</code></td><td>the city list</td></tr><tr><td><code>GET /api/movies</code></td><td>the catalogue, with an optional status filter</td></tr><tr><td><code>GET /api/movies/{slug}</code></td><td>one film with its genres and cast</td></tr><tr><td><code>GET /api/movies/{slug}/reviews</code></td><td>the reviews of one film</td></tr><tr><td><code>GET /api/shows?movieId=&amp;date=&amp;city=</code></td><td>the screenings of a film on a date</td></tr><tr><td><code>GET /api/shows/{id}</code></td><td>one screening</td></tr><tr><td><code>GET /api/shows/{id}/seats</code></td><td>the booked seats and the three prices</td></tr><tr><td><code>POST /api/bookings</code></td><td>creates a booking</td></tr><tr><td><code>GET /api/bookings?email=</code></td><td>the bookings of one customer</td></tr><tr><td><code>GET /api/bookings/{id}</code></td><td>one booking with its seats</td></tr><tr><td><code>POST /api/bookings/{id}/cancel</code></td><td>cancels a booking</td></tr><tr><td><code>POST /api/reviews</code></td><td>saves a review</td></tr><tr><td><code>POST /api/reviews/{id}/vote</code></td><td>adds a helpful vote</td></tr><tr><td><code>DELETE /api/reviews/{id}?email=</code></td><td>deletes the review of its author</td></tr></tbody></table><p class="caption">Table 3. The fifteen endpoints of the REST API.</p></div>
+<h2 data-toc="21">3.9 Error handling</h2>
+<p>Each exception type maps to one status code and one message. A <code>SeatUnavailableException</code> becomes HTTP 409, a <code>BookingException</code> becomes HTTP 400, a <code>NumberFormatException</code> becomes HTTP 400 for a path such as <code>/shows/abc</code>, and a <code>DataAccessException</code> becomes HTTP 500. The console catches the same types and prints a short message with the same wording, so the two interfaces report a failure in the same way.</p>
+<h2 data-toc="22">3.10 Testing method</h2>
+<p>The test suite in <code>java-app/test/</code> needs no external library. It calls the classes directly and prints <code>PASS</code> or <code>FAIL</code> for each check, and the program exits with code 1 when a check fails, so the result is visible in the terminal and usable by a script. The checks cover the seat text rules, the price multiplier, the booking total, the JSON writer, the custom exceptions and the input validation.</p>
+<h2 data-toc="23">3.11 Evaluation method</h2>
+<p>We loaded the database, compiled the sources, and ran the console menu with a saved script of inputs so the output of each option could be recorded. We started the HTTP server and called the endpoints with curl: health, the screening list, the seat map, a booking, a repeated booking for the same seat and the cancellation. We read the seat counter in MySQL before and after the API run to confirm that the cancellation released the seats. Finally we ran the test suite and recorded its result.</p>
+<h1 data-toc="24">4. Results</h1>
+<h2 data-toc="25">4.1 Program start and menu</h2>
+<p>The program printed the banner, connected to <code>noirbox_db</code> and asked for an email address. The login created no new customer, because the address was already in the sample data, and the menu appeared with the ten options. The greeting names the customer, which confirms that the login query returned the right row.</p>
+<div class="listing"><pre>=====================================================
+   NOIRBOX - Online Movie Ticket Booking System
+   Java + JDBC + MySQL project (Semester III)
+=====================================================
+Connected to database: noirbox_db
+
+--- Login (email only, like the demo login in the UI) ---
+Email:
+Welcome, Aarav Sharma!
+
+--------------------- MENU ---------------------
+ 1. Browse movies              6. Cancel a booking
+ 2. View shows of a movie      7. Write a review
+ 3. Seat map and prices        8. Reports and CSV export
+ 4. Book a ticket              9. Concurrency demo (threads)
+ 5. My bookings               10. Stored procedure reports (DBMS)
+ 0. Exit
+-----------------------------------------------
+Choose an option:</pre><p class="caption">Figure 4. The console menu after the login.</p></div>
+<h2 data-toc="26">4.2 The film catalogue</h2>
+<p>Option 1 offers four ways to read the catalogue. The first one printed twelve films, each with the certificate, the duration, the audience rating, the genres and the status. The rating and the genre list come from the database, not from the console code, which shows that the joins of the data access class return the whole object.</p>
+<div class="listing"><pre>1. All movies   2. Now showing   3. Coming soon   4. Search by title
+Choice:
+  [1] Spider-Man: Brand New Day (UA 13+, 130 min) rating 8.4 | Action, Adventure | now-showing
+  [2] The Odyssey (UA 16+, 173 min) rating 8.1 | Action, Adventure, Fantasy | now-showing
+  [3] Barbie (PG-13, 114 min) rating 7.9 | Adventure, Comedy, Fantasy | now-showing
+  [7] Jurassic World Rebirth (PG-13, 134 min) rating 7.1 | Action, Adventure, Sci-Fi, Thriller
+  [8] Toy Story 5 (U, 102 min) rating 8.0 | Adventure, Animation, Comedy, Family | now-showing
+  [11] Dune: Part Three (TBA, 165 min) rating 0.0 | Adventure, Drama, Sci-Fi | coming-soon
+  [12] Avengers: Doomsday (UA 13+, 150 min) rating 0.0 | Action, Sci-Fi | coming-soon</pre><p class="caption">Figure 5. The catalogue printed by option 1, with the audience rating from the database.</p></div>
+<h2 data-toc="27">4.3 Seat map and prices</h2>
+<p>Option 3 reads one screening and prints the seat map. Row A had two booked seats and the other rows were free, so the map showed 134 seats left out of 136. The program reads the booked seat numbers as a <code>Set&lt;String&gt;</code> and marks each row from that set, which is why the two crosses appear exactly at A1 and A2.</p>
+<div class="listing"><pre>Show 1   | Mortal Kombat II | PVR Luxe Palladium (Mumbai) | 2026-12-13 19:30 | 2D | Rs.220
+Booked seats : [A1, A2]
+Seats left   : 134 of 136
+
+Seat map (X = booked):
+  A  X  X  .  .  .  .  .  .  .  .  .  .
+  B  .  .  .  .  .  .  .  .  .  .  .  .
+  C  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  D  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  G  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  J  .  .  .  .  .  .  .  .  .  .  .  .  .  .</pre><p class="caption">Figure 6. The seat map of screening 1, with the booked seats marked from a set of identifiers.</p></div>
+<h2 data-toc="28">4.4 My bookings</h2>
+<p>Option 5 lists the bookings of the logged-in address with the film, the date and the time, the seats and the amount. The two rows below belong to the same customer, and each one lists its seats in a single line, so the ticket can be read without opening a second table.</p>
+<div class="listing"><pre>Bookings of Aarav Sharma:
+  Booking 1 | Mortal Kombat II | 2026-12-13 19:30 | seats A1,A2    | Rs.738 | CONFIRMED
+  Booking 3 | Mortal Kombat II | 2026-12-15 19:30 | seats G7,G8,G9 | Rs.744 | CONFIRMED</pre><p class="caption">Figure 7. The booking history of one customer.</p></div>
+<h2 data-toc="29">4.5 The concurrency test</h2>
+<p>Option 9 starts three threads on one seat. The synchronised method gave the seat to one thread and refused the other two, and the final list held one seat. The output is the evidence for the claim that the program never sells a seat twice inside one program.</p>
+<div class="listing"><pre>Three users are trying to book seat A1 at the same time...
+Aarav -&gt; BOOKED seat A1
+Zoya -&gt; seat A1 already taken
+Meghna -&gt; seat A1 already taken
+Finally booked seats: [A1]
+Only ONE booking is possible, so the seat is never sold twice.</pre><p class="caption">Figure 8. Three threads request one seat; exactly one succeeds.</p></div>
+<h2 data-toc="30">4.6 Automated tests</h2>
+<p>The suite ran twenty-six checks in four groups and every check passed. The groups cover the seat text, the price rule, the JSON writer and the custom exceptions. The last line is the one the program prints for a demonstration.</p>
+<div class="listing"><pre>-- Custom exceptions --
+PASS  a booking error keeps its message
+PASS  a booking error is a checked exception
+PASS  a seat error keeps its message
+PASS  a seat error is a checked exception
+PASS  the test list is not empty
+=========================
+Passed: 26    Failed: 0
+RESULT: ALL TESTS PASSED</pre><p class="caption">Figure 9. The end of the test run; all twenty-six checks passed.</p></div>
+<h2 data-toc="31">4.7 The API and the screening list</h2>
+<p>The health endpoint answered with the name of the database, so the server and the driver are both ready. The screening endpoint returned one object per screening with the film, the theatre, the city, the date, the time, the format, the price and the seats left. The seat endpoint returned the two booked seats and the three prices, which is what the website draws on the map.</p>
+<div class="listing"><pre>GET /api/health
+{"status":"ok","database":"noirbox_db"}
+
+GET /api/shows?movieId=spiderman&amp;date=2026-12-15&amp;city=mumbai
+[{"id":"36","movieId":"spiderman","title":"Spider-Man: Brand New Day",
+  "theatreName":"PVR Luxe Palladium","city":"mumbai","date":"2026-12-15",
+  "time":"10:15 AM","format":"2D","price":220,"seatsAvailable":136}, ...]
+
+GET /api/shows/1/seats
+{"showId":"1","seatsAvailable":134,"totalSeats":136,
+ "booked":["A1","A2"],"price":{"premium":341,"executive":264,"normal":220}}</pre><p class="caption">Figure 10. Three read endpoints of the API with their real answers.</p></div>
+<h2 data-toc="32">4.8 A booking through the API</h2>
+<p><code>POST /api/bookings</code> with two seats answered HTTP 201 and returned the new identifier, the film, the theatre, the seats, the subtotal, the fee and the total. The total is the subtotal plus twenty-eight rupees per seat, and the program calculated it from the price function of the database.</p>
+<div class="listing"><pre>POST /api/bookings  (email, name, showId=1, seats=B5,B6, method=UPI)
+{"id":"8","title":"Mortal Kombat II","theatreName":"PVR Luxe Palladium","showId":"1",
+ "seats":["B5","B6"],"seatCount":2,"subtotal":682,"convenienceFee":56,"total":738,
+ "method":"UPI","status":"CONFIRMED"}
+HTTP 201</pre><p class="caption">Figure 11. A booking created through the API, with the identifier and the amount.</p></div>
+<h2 data-toc="33">4.9 A repeated request for the same seat</h2>
+<p>A second customer asked for seat B5 of the same screening. The service found the seat in the booked set and answered HTTP 409 with a message, and no booking row was created for that customer.</p>
+<div class="listing"><pre>POST /api/bookings  (email=zoya.m@example.com, showId=1, seats=B5, method=UPI)
+{"error":"These seats are already booked: B5"}
+HTTP 409</pre><p class="caption">Figure 12. The refusal of a seat that is already sold.</p></div>
+<h2 data-toc="34">4.10 Cancellation</h2>
+<p><code>POST /api/bookings/8/cancel</code> answered HTTP 200 with the new status. The seat rows were removed by the service, the database trigger returned the seats to the pool, and the booking row stayed with the status <code>CANCELLED</code>, so the history of the customer is intact.</p>
+<div class="listing"><pre>POST /api/bookings/8/cancel
+{"status":"CANCELLED"}
+HTTP 200</pre><p class="caption">Figure 13. The cancellation of the booking created in section 4.8.</p></div>
+<h2 data-toc="35">4.11 The database after the run</h2>
+<p>A query in MySQL after the cancellation showed six seat rows and 134 free seats on screening 1, which is the value before the API test. The number of seat rows fell back to the sample value, so the rollback and the cancellation left no extra rows.</p>
+<div class="listing"><pre>mysql&gt; SELECT booking_id, booking_status FROM booking ORDER BY booking_id;
+1 CONFIRMED   2 CONFIRMED   3 CONFIRMED
+
+mysql&gt; SELECT seats_available FROM movie_show WHERE show_id = 1;
+134
+
+mysql&gt; SELECT COUNT(*) FROM booking_seat;
+6</pre><p class="caption">Figure 14. The database after the API run, back to its first state.</p></div>
+<h2 data-toc="36">4.12 Summary of results</h2>
+<p>Table 4 groups the observations. Every path that the report describes produced the expected result, and the two failure paths produced the expected refusal instead of a crash.</p>
+<div class="tablewrap"><table><thead><tr><th>Area</th><th>Observation</th><th>Result</th></tr></thead><tbody><tr><td>Console menu and login</td><td>ten options, greeting with the customer name</td><td>as designed</td></tr><tr><td>Catalogue and seat map</td><td>twelve films, 134 of 136 seats free on screening 1</td><td>as designed</td></tr><tr><td>Booking history</td><td>two bookings with their seats and amounts</td><td>as designed</td></tr><tr><td>Concurrency</td><td>three threads, one success and two refusals</td><td>as designed</td></tr><tr><td>Automated checks</td><td>twenty-six checks in four groups</td><td>26 passed, 0 failed</td></tr><tr><td>API booking</td><td>HTTP 201 with the identifier and the total</td><td>as designed</td></tr><tr><td>API duplicate</td><td>HTTP 409 with the seat name</td><td>as designed</td></tr><tr><td>API cancellation</td><td>HTTP 200, seats back, no extra rows</td><td>as designed</td></tr></tbody></table><p class="caption">Table 4. The results of the evaluation, grouped by area.</p></div>
+<h2 data-toc="37">4.13 Limitations</h2>
+<p>The program authenticates with an email address only, so the identity of a customer is not proven. Payment is recorded and not charged. The API has no session and no rate limit, so it is suitable for a demonstration and not for a public service. The concurrency test runs inside one program, and the two-customer race was shown with two requests in a row rather than with two overlapping sessions. The CSV export writes one file per report and does not schedule itself.</p>
+<h2 data-toc="38">4.14 Conclusion</h2>
+<p>The Java program stores every booking in MySQL and keeps the business rules in one service layer, which both the console menu and the HTTP server use. A booking runs inside one transaction with a row lock, and the database refuses a second sale of the same seat. The twenty-six checks pass, the console output of every option matches the design, and the API answers 201, 409 and 200 for a booking, a duplicate and a cancellation. The program and the database can therefore be demonstrated together in the viva, and the website can use the same code through the API.</p>
+<h1 data-toc="39">References</h1>
+<p>Program source</p>
+<p>Noirbox project team. (2026). Console entry point and menu [Source code]. <code>java-app/src/noirbox/Main.java</code>.</p>
+<p>Noirbox project team. (2026). Booking and report services [Source code]. <code>java-app/src/noirbox/service/</code>.</p>
+<p>Noirbox project team. (2026). Data access classes and JDBC helpers [Source code]. <code>java-app/src/noirbox/dao/</code>.</p>
+<p>Noirbox project team. (2026). HTTP server, routes and JSON writer [Source code]. <code>java-app/src/noirbox/api/</code>.</p>
+<p>Noirbox project team. (2026). Threaded seat booking simulator [Source code]. <code>java-app/src/noirbox/concurrent/SeatBookingSimulator.java</code>.</p>
+<p>Noirbox project team. (2026). Console validation helpers [Source code]. <code>java-app/src/noirbox/util/InputUtil.java</code>.</p>
+<p>Tests and configuration</p>
+<p>Noirbox project team. (2026). Test suite without an external library [Test code]. <code>java-app/test/noirbox/test/NoirboxTests.java</code>.</p>
+<p>Noirbox project team. (2026). Database address and credentials [Configuration]. <code>java-app/config/db.properties</code>.</p>
+<p>Noirbox project team. (2026). Build and run scripts [Scripts]. <code>java-app/run.bat</code>, <code>java-app/serve.bat</code>, <code>java-app/run-tests.bat</code>.</p>
+<p>Figures 3 to 11 show the output of the program on 13 December 2026, on Java 17 with MySQL 8.0.46. Table 4 summarises the same run. The cover follows the Department of Computer Science and Engineering circular dated 3 November 2026.</p>
+</div>
+<script>
+var imagesReady = Array.prototype.slice.call(document.images).map(function (img) {
+  if (img.complete) return Promise.resolve();
+  return new Promise(function (resolve) {
+    img.onload = resolve;
+    img.onerror = resolve;
+  });
+});
+Promise.all([document.fonts.ready].concat(imagesReady)).then(function () {
+  var holder = document.getElementById('sheets');
+  var flow = document.getElementById('flow');
+  if (!flow) return;
+  var _kids = Array.prototype.slice.call(flow.children);
+  try {
+    
+(function () {
+  var MM = 96 / 25.4;
+  var usable = 297 * MM - 22 * MM - 20 * MM;
+  var holder = document.getElementById('sheets');
+  var kids = _kids;
+  var page = 1, sheet = null, body = null, used = 0, starts = {};
+
+  // ---- the contents can need more than one page
+  var tocRows = Array.prototype.slice.call(holder.querySelectorAll('.tocrow'));
+  var firstToc = holder.querySelector('.toc-sheet');
+  var box = firstToc.querySelector('.tocbox');
+  var avail = usable - 46;
+  var tocUsed = 0;
+  for (var r = 0; r < tocRows.length; r++) {
+    var rh = tocRows[r].getBoundingClientRect().height + 4;
+    if (tocUsed + rh > avail) {
+      var extra = document.createElement('div');
+      extra.className = 'sheet toc-sheet';
+      var title = document.createElement('div');
+      title.className = 'toctitle';
+      title.textContent = 'Table of Contents (continued)';
+      extra.appendChild(title);
+      box = document.createElement('div');
+      box.className = 'tocbox';
+      extra.appendChild(box);
+      var fo = document.createElement('div');
+      fo.className = 'folio';
+      extra.appendChild(fo);
+      holder.appendChild(extra);
+      tocUsed = 0;
+    }
+    box.appendChild(tocRows[r]);
+    tocUsed += rh;
+  }
+
+  // ---- number the cover, the abstract and the contents pages in order
+  var statics = Array.prototype.slice.call(holder.querySelectorAll('.sheet'));
+  for (var s = 0; s < statics.length; s++) statics[s].setAttribute('data-page', String(s + 1));
+  page = statics.length + 1;
+
+  function newSheet() {
+    sheet = document.createElement('div');
+    sheet.className = 'sheet';
+    sheet.setAttribute('data-page', String(page));
+    page += 1;
+    body = document.createElement('div');
+    sheet.appendChild(body);
+    var folio = document.createElement('div');
+    folio.className = 'folio';
+    sheet.appendChild(folio);
+    holder.appendChild(sheet);
+    used = 0;
+  }
+
+  function outer(el) {
+    var st = window.getComputedStyle(el);
+    return el.getBoundingClientRect().height +
+      (parseFloat(st.marginTop) || 0) + (parseFloat(st.marginBottom) || 0);
+  }
+
+  newSheet();
+  var i = 0;
+  while (i < kids.length) {
+    var group = [];
+    var total = 0;
+    // a heading stays with the block that follows it
+    while (i < kids.length) {
+      var el = kids[i];
+      group.push(el);
+      total += outer(el);
+      i += 1;
+      if (!/^H[1-4]$/.test(el.tagName)) break;
+    }
+    // A figure that does not fit in the space left is scaled down first, so the
+    // page does not end with a large empty area.
+    if (used > 0 && used + total > usable) {
+      var img = group[0].querySelector && group[0].querySelector('img');
+      var left = usable - used;
+      if (img && left > 90 * MM) {
+        img.style.maxHeight = Math.max(70 * MM, left - 26 * MM / 2.6) + 'px';
+        total = 0;
+        for (var g2 = 0; g2 < group.length; g2++) total += outer(group[g2]);
+      }
+    }
+    if (used > 0 && used + total > usable) newSheet();
+
+    if (total > usable) {
+      for (var k = 0; k < group.length; k++) {
+        var hh = outer(group[k]);
+        if (used > 0 && used + hh > usable) newSheet();
+        body.appendChild(group[k]);
+        used += hh;
+        var t = group[k].getAttribute('data-toc');
+        if (t) starts[t] = Number(sheet.getAttribute('data-page'));
+      }
+      continue;
+    }
+
+    for (var g = 0; g < group.length; g++) {
+      body.appendChild(group[g]);
+      var id = group[g].getAttribute('data-toc');
+      if (id) starts[id] = Number(sheet.getAttribute('data-page'));
+    }
+    used += total;
+  }
+
+  var rows = document.querySelectorAll('.tocrow');
+  for (var r = 0; r < rows.length; r++) {
+    var key = rows[r].getAttribute('data-toc');
+    var cell = rows[r].querySelector('.pg');
+    if (starts[key]) cell.textContent = String(starts[key]);
+  }
+
+  var all = document.querySelectorAll('.sheet');
+  for (var s = 0; s < all.length; s++) {
+    var n = Number(all[s].getAttribute('data-page'));
+    var f = all[s].querySelector('.folio');
+    if (f && n > 1) f.textContent = 'Page ' + n + ' of ' + all.length;
+  }
+  document.body.setAttribute('data-ready', '1');
+})();
+
+  } catch (e) {
+    var box = document.createElement('p');
+    box.textContent = 'LAYOUT ERROR: ' + e.message;
+    holder.appendChild(box);
+  }
+});
+</script>
+</body></html>

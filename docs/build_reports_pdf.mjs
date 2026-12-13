@@ -4,11 +4,14 @@
 //   docs/Java_Report.md  -> docs/Java_Report.pdf
 //   docs/FEE_Report.md   -> docs/FEE_Report.pdf
 //
+// Format: cover page, abstract, table of contents with page numbers, numbered
+// sections, figures and tables with captions, page numbers in the footer.
+//
 // Usage: npm run reports
 
 import fs from 'node:fs'
 import path from 'node:path'
-import { buildPdf } from './md_to_pdf.mjs'
+import { buildReport } from './report.mjs'
 
 const root = process.cwd()
 const REPORTS = ['DBMS_Report', 'Java_Report', 'FEE_Report']
@@ -19,13 +22,10 @@ for (const name of REPORTS) {
     console.log(`skip ${name}: markdown not found`)
     continue
   }
-  const pdfPath = path.join(root, 'docs', `${name}.pdf`)
-  const result = buildPdf(mdPath, pdfPath, `NOIRBOX - ${name}`)
+  const result = buildReport(mdPath, path.join(root, 'docs', `${name}.pdf`))
   if (!result) {
-    console.log(`${name}: no Chrome or Edge found, wrote ${name}.html only`)
+    console.log(`${name}: no PDF was written`)
     continue
   }
-  console.log(
-    `${name}.pdf  ${(result.size / 1024 / 1024).toFixed(2)} MB  figures=${result.figures}`,
-  )
+  console.log(`${name}.pdf  ${(result.size / 1024).toFixed(0)} KB`)
 }

@@ -457,12 +457,19 @@ The Java API must run on port 8080 for the site to show live data.
 
 ## Reports
 
-| File | Content |
-|---|---|
-| `docs/DBMS_Report.pdf` | case study, E-R diagram, schema, normalization, 17 use cases with real output |
-| `docs/Java_Report.pdf` | objectives, classes, concepts, JDBC, threads, tests |
-| `docs/FEE_Report.pdf` | pages, routing, state, API, forms, tests, deployment |
-| `docs/screenshots/` | 17 database outputs and 2 website screenshots |
-| `docs/build_reports_pdf.mjs` | rebuilds all three PDFs (`npm run reports`) |
-| `database/DBMS_DEMO_COMMANDS.md` | the database commands to show the teacher, in order |
-| `viva-prep/` | one short PDF per subject, to read before the viva (`npm run viva`) |
+All three reports use the same format: a cover page, an abstract, a table of contents with
+page numbers, four numbered sections (introduction, requirements, design, results), figures
+and tables with captions, and a reference list. Page numbers are in the footer.
+
+| File | Pages | Content |
+|---|---|---|
+| `docs/DBMS_Report.pdf` | 24 | schema, E-R diagram, normalization, 17 use cases with real output |
+| `docs/Java_Report.pdf` | 19 | packages, JDBC, transaction, threads, API, 26 checks |
+| `docs/FEE_Report.pdf` | 18 | eight pages, router, state, seat map, forms, 20 tests |
+| `docs/screenshots/` | - | 17 database outputs and 6 website screenshots |
+| `docs/build_reports_pdf.mjs` | - | rebuilds all three PDFs (`npm run reports`) |
+| `docs/report.mjs` | - | the shared report builder: cover, contents, captions, page numbers |
+| `database/DBMS_DEMO_COMMANDS.md` | - | the database commands to show the teacher, in order |
+| `viva-prep/` | - | one short PDF per subject, to read before the viva (`npm run viva`) |
+
+Supervisor on every cover: Dr. Neha Gupta. Group G5.
