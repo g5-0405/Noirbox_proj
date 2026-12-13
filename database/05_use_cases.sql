@@ -164,19 +164,26 @@ GROUP BY b.booking_id, u.full_name, m.title, b.total_amount, b.booking_status;
 -- Problem : two bookings for the same seat. The UNIQUE constraint makes
 --           the second INSERT fail, and we roll back the whole booking.
 -- =====================================================================
+-- Run the file with mysql --force (or in MySQL Workbench) so the script
+-- continues after the expected duplicate-key error below.
 START TRANSACTION;
 INSERT INTO booking (user_id, show_id, seat_count, subtotal,
                      convenience_fee, total_amount, payment_method)
 VALUES (5, 10, 1, 0, 0, 0, 'UPI');
 SET @demo_booking = LAST_INSERT_ID();
+SELECT @demo_booking AS new_booking_id;
 -- read the base price first, because the trigger updates movie_show
 SET @demo_price = (SELECT price FROM movie_show WHERE show_id = 10);
 INSERT INTO booking_seat (booking_id, show_id, seat_no, price)
 VALUES (@demo_booking, 10, 'A1', ROUND(@demo_price * 1.55));
--- try the same seat again in the same show -> duplicate key error
--- INSERT INTO booking_seat (booking_id, show_id, seat_no, price)
--- VALUES (@demo_booking, 10, 'A1', ROUND(@demo_price * 1.55));
+-- try the same seat again in the same show -> error 1062, duplicate key
+INSERT INTO booking_seat (booking_id, show_id, seat_no, price)
+VALUES (@demo_booking, 10, 'A1', ROUND(@demo_price * 1.55));
 ROLLBACK;    -- nothing from the demo is saved
+
+-- proof: the rollback removed every row of the demo booking
+SELECT (SELECT COUNT(*) FROM booking      WHERE booking_id = @demo_booking) AS booking_rows_after_rollback,
+       (SELECT COUNT(*) FROM booking_seat WHERE booking_id = @demo_booking) AS seat_rows_after_rollback;
 
 -- =====================================================================
 -- UC14. Cursor reports
@@ -186,13 +193,15 @@ CALL sp_movie_show_report(1);
 
 -- =====================================================================
 -- UC15. Security : create a limited application user (run as root)
+-- The user is dropped at the end, so the demo leaves nothing behind.
 -- =====================================================================
--- CREATE USER 'noirbox_app'@'localhost' IDENTIFIED BY 'Noirbox@123';
--- GRANT SELECT, INSERT, UPDATE, DELETE ON noirbox_db.* TO 'noirbox_app'@'localhost';
--- GRANT EXECUTE ON noirbox_db.* TO 'noirbox_app'@'localhost';
--- REVOKE DELETE ON noirbox_db.* FROM 'noirbox_app'@'localhost';
--- SHOW GRANTS FOR 'noirbox_app'@'localhost';
--- FLUSH PRIVILEGES;
+CREATE USER IF NOT EXISTS 'noirbox_app'@'localhost' IDENTIFIED BY 'Noirbox@123';
+GRANT SELECT, INSERT, UPDATE, DELETE ON noirbox_db.* TO 'noirbox_app'@'localhost';
+GRANT EXECUTE ON noirbox_db.* TO 'noirbox_app'@'localhost';
+REVOKE DELETE ON noirbox_db.* FROM 'noirbox_app'@'localhost';
+SHOW GRANTS FOR 'noirbox_app'@'localhost';
+DROP USER 'noirbox_app'@'localhost';
+SELECT COUNT(*) AS user_still_exists FROM mysql.user WHERE user = 'noirbox_app';
 
 -- =====================================================================
 -- UC16. Trigger evidence : seat availability and audit trail

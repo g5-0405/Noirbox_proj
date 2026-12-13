@@ -386,19 +386,17 @@ that is already booked) triggers the `EXIT HANDLER`, which rolls the whole booki
 ### 6.3 Verified outputs (screenshots)
 
 All screenshots below are real output from `database/05_use_cases.sql`, run on
-**MySQL 8.0.46**, database `noirbox_db`, on **13 December 2026**:
+**MySQL 8.0.46**, database `noirbox_db`, on **13 December 2026**. The database was
+reloaded from `01_schema.sql` → `02_triggers.sql` → `03_sample_data.sql` →
+`04_procedures_functions.sql` just before the run, so every show is dated today,
+tomorrow or the day after:
 
 ```bash
-mysql -u root -p --table noirbox_db < database/05_use_cases.sql
+mysql -u root -p --force --table noirbox_db < database/05_use_cases.sql
 ```
 
-Two notes about this run:
-
-- The sample data in `03_sample_data.sql` was loaded on 19 Nov 2026, so the shows are
-dated 19–21 Nov 2026. UC2 is therefore shown with that date. Reload
-  `03_sample_data.sql` before the viva to move the shows to the current date.
-- UC13 and UC15 contain a few extra statements so that the proof is visible in the same
-  screenshot (the 1062 error and the row counts for UC13, `SHOW GRANTS` for UC15).
+`--force` lets the script continue after the expected error 1062 in UC13. MySQL
+Workbench also continues by itself, so UC13 and UC15 need no extra typing.
 
 The image files are in `docs/screenshots/`.
 
