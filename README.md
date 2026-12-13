@@ -170,6 +170,8 @@ noirbox_proj/
 | `docs/Java_Report.md` | Java report: objectives, classes, concept table, demo script |
 | `docs/FEE_Report.md` | Website report: pages, state, API, tests, performance |
 | `docs/screenshots/` | 17 real MySQL outputs, one per DBMS use case |
+| `docs/DBMS_Report.pdf` | the DBMS report as a printable A4 file (32 pages, Times New Roman) |
+| `docs/build_dbms_pdf.mjs` | rebuilds that PDF (`node docs/build_dbms_pdf.mjs`) |
 | `docs/Viva_QA.md` | 49 short questions with answers |
 | `docs/NOIRBOX_Viva_Guide.pdf` | printable guide (30 A4 pages) |
 | `docs/build_pdf.mjs` | rebuilds that PDF (`node docs/build_pdf.mjs`) |

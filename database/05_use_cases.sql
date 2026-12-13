@@ -71,6 +71,10 @@ SELECT @new_booking AS booking_id, @new_total AS total_amount;
 -- =====================================================================
 -- UC5. Cancel a booking and release the seats
 -- =====================================================================
+-- When the whole file runs as one script, @new_booking is the id from UC4.
+-- When UC5 is run alone, the newest confirmed booking is used instead.
+SET @new_booking = IFNULL(@new_booking,
+    (SELECT MAX(booking_id) FROM booking WHERE booking_status = 'CONFIRMED'));
 CALL sp_cancel_booking(@new_booking, @message);
 SELECT @message AS result;
 
