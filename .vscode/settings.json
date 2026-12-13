@@ -1,0 +1,11 @@
+{
+  "java.project.sourcePaths": ["java-app/src"],
+  "java.project.outputPath": "java-app/out",
+  "java.project.referencedLibraries": ["java-app/lib/*.jar"],
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/out": true,
+    "**/out-test": true,
+    "**/dist": true
+  }
+}

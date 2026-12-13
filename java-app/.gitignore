@@ -3,8 +3,9 @@ out/
 sources.txt
 *.class
 
-# MySQL connector JAR - keep the JAR, do not commit it in a public repo
+# MySQL connector JAR - the app needs it, so it stays in the repo
 lib/*.jar
+!lib/mysql-connector-j-8.4.0.jar
 
 # Exported report files
 reports/*.csv

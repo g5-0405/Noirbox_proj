@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Website: dev server",
+      "type": "shell",
+      "command": "npm run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Website: test",
+      "type": "shell",
+      "command": "npm test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Website: build",
+      "type": "shell",
+      "command": "npm run build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Java: run console app",
+      "type": "shell",
+      "command": "java-app\\run.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "Java: run API",
+      "type": "shell",
+      "command": "java-app\\serve.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "Java: run tests",
+      "type": "shell",
+      "command": "java-app\\run-tests.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "Reports: build PDFs",
+      "type": "shell",
+      "command": "npm run reports",
+      "problemMatcher": []
+    }
+  ]
+}

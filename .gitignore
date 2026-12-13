@@ -6,18 +6,16 @@ out/
 *.class
 *.jar
 
-# MySQL connector JAR (keep lib/, but not the binary jar in a public repo)
-java-app/lib/*.jar
+# The MySQL connector JAR is needed to run the app, so it stays in the repo
+!java-app/lib/*.jar
 
 # Secrets / env (real credentials never go in the repo)
 .env
 .env.*
 !.env.example
-java-app/config/db.properties
 
 # IDE / OS junk
 .idea/
-.vscode/
 *.swp
 *~
 .DS_Store
