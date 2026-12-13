@@ -329,8 +329,8 @@ Hence the schema is in BCNF.
 
 ## 6. Use Cases and SQL Implementation
 
-Every use case below is implemented in **`database/05_use_cases.sql`**. Run that file
-in MySQL Workbench to produce the output for the report screenshots.
+Every use case below is implemented in **`database/05_use_cases.sql`**. The real output
+of that file is shown in section 6.3.
 
 | # | Use case (problem statement) | SQL concepts demonstrated |
 |---|---|---|
@@ -380,6 +380,78 @@ SELECT @new_booking AS booking_id, @new_total AS total_amount;
 The procedure locks the show row with `SELECT ... FOR UPDATE`, inserts the booking,
 inserts each seat, updates the totals and commits. Any SQL error (for example a seat
 that is already booked) triggers the `EXIT HANDLER`, which rolls the whole booking back.
+
+---
+
+### 6.3 Verified outputs (screenshots)
+
+All screenshots below are real output from `database/05_use_cases.sql`, run on
+**MySQL 8.0.46**, database `noirbox_db`, on **13 December 2026**:
+
+```bash
+mysql -u root -p --table noirbox_db < database/05_use_cases.sql
+```
+
+Two notes about this run:
+
+- The sample data in `03_sample_data.sql` was loaded on 19 Nov 2026, so the shows are
+dated 19–21 Nov 2026. UC2 is therefore shown with that date. Reload
+  `03_sample_data.sql` before the viva to move the shows to the current date.
+- UC13 and UC15 contain a few extra statements so that the proof is visible in the same
+  screenshot (the 1062 error and the row counts for UC13, `SHOW GRANTS` for UC15).
+
+The image files are in `docs/screenshots/`.
+
+**Figure 6.1 — UC1: movies now showing.**
+![UC1 output](screenshots/UC01.png)
+
+**Figure 6.2 — UC2: shows of one movie in one city (4-table join).**
+![UC2 output](screenshots/UC02.png)
+
+**Figure 6.3 — UC3: seat map with category, price and booked status (LEFT JOIN + function).**
+![UC3 output](screenshots/UC03.png)
+
+**Figure 6.4 — UC4: booking through the stored procedure, with the row lock and the handler.**
+![UC4 output](screenshots/UC04.png)
+
+**Figure 6.5 — UC5: cancel a booking and release the seats.**
+![UC5 output](screenshots/UC05.png)
+
+**Figure 6.6 — UC6: audience verdict, AVG / CASE / GROUP BY / HAVING.**
+![UC6 output](screenshots/UC06.png)
+
+**Figure 6.7 — UC7: revenue and tickets sold per theatre.**
+![UC7 output](screenshots/UC07.png)
+
+**Figure 6.8 — UC8: movies rated above the overall average (nested sub-query).**
+![UC8 output](screenshots/UC08.png)
+
+**Figure 6.9 — UC9: customers who booked or reviewed (UNION).**
+![UC9 output](screenshots/UC09.png)
+
+**Figure 6.10 — UC10: shows with no booking yet (NOT EXISTS).**
+![UC10 output](screenshots/UC10.png)
+
+**Figure 6.11 — UC11: the three views.**
+![UC11 output](screenshots/UC11.png)
+
+**Figure 6.12 — UC12: one booking with all its seats (GROUP_CONCAT).**
+![UC12 output](screenshots/UC12.png)
+
+**Figure 6.13 — UC13: manual transaction. The duplicate seat fails with error 1062 and the ROLLBACK leaves 0 rows.**
+![UC13 output](screenshots/UC13.png)
+
+**Figure 6.14 — UC14: cursor reports for a theatre and for a movie.**
+![UC14 output](screenshots/UC14.png)
+
+**Figure 6.15 — UC15: DCL. A limited user is created, DELETE is revoked, and the user is dropped again.**
+![UC15 output](screenshots/UC15.png)
+
+**Figure 6.16 — UC16: trigger evidence. Seat counts and the audit log after the booking.**
+![UC16 output](screenshots/UC16.png)
+
+**Figure 6.17 — UC17: EXPLAIN shows the query uses `idx_show_movie_date` and does not scan the whole table.**
+![UC17 output](screenshots/UC17.png)
 
 ---
 
