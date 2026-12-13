@@ -7,9 +7,18 @@ Semester III, Batch 2025, B.E. CSE
 |---|---|
 | **Title of the Project** | NOIRBOX — Online Movie Ticket Booking System |
 | **Supervised By** | *(Faculty Name)* |
-| **Submitted By** | *(Name, Roll Number — Group)* |
+| **Submitted By** | Devansh (2510991468), Ruhaan (2510990135), Bhavesh (2510990436), Keshav Gupta (2510990405) |
 | **Department** | Computer Science and Engineering |
 | **Institute** | Chitkara University Institute of Engineering and Technology, Chitkara University, Punjab |
+
+**Team members**
+
+| # | Name | Roll number |
+|---|---|---|
+| 1 | Devansh | 2510991468 |
+| 2 | Ruhaan | 2510990135 |
+| 3 | Bhavesh | 2510990436 |
+| 4 | Keshav Gupta | 2510990405 |
 
 ---
 

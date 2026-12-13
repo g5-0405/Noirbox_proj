@@ -9,6 +9,17 @@ Semester III, Batch 2025, B.E. CSE
 | **Folder** | `Project-1-main/` (React + Vite) |
 | **Live site** | <https://noirbox-cinema-g6br4p.freebuff.site> |
 | **Backend** | Java API in `java-app/`, MySQL database in `database/` |
+| **Submitted By** | Devansh (2510991468), Ruhaan (2510990135), Bhavesh (2510990436), Keshav Gupta (2510990405) |
+| **Supervised By** | *(Faculty Name)* |
+
+**Team members**
+
+| # | Name | Roll number |
+|---|---|---|
+| 1 | Devansh | 2510991468 |
+| 2 | Ruhaan | 2510990135 |
+| 3 | Bhavesh | 2510990436 |
+| 4 | Keshav Gupta | 2510990405 |
 
 ---
 
