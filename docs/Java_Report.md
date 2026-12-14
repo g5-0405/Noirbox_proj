@@ -1,5 +1,5 @@
 ---
-subject: Programming in Java (25CSE0202)
+subject: Programming in Java Project Report
 title: Noirbox – Online Movie Ticket Booking
 supervisor: Dr. Neha Gupta
 group: Group G5
@@ -8,23 +8,23 @@ members: Bhavesh (2510990436); Keshav Gupta (2510990405); Devansh (2510991468); 
 
 # Abstract
 
-Noirbox is a cinema booking application with a website, a Java program and a MySQL database.
-The Java program is the middle layer. It receives a request from the browser or from a
-console menu, applies the business rules and writes the result to MySQL through JDBC. The
-main design problem is that two customers can request the same seat at the same moment, so
-the program must save a booking completely or not at all. We built the program in eight
-packages with a service layer, a data access layer and a small HTTP server that exposes
-fifteen endpoints. A booking runs inside one transaction: the program locks the screening
-row, reads the price of each seat from a database function, inserts the booking and its
-seats, and commits, or rolls the whole transaction back when a seat is already sold. The
-same services answer the console menu and the REST API, so the rules exist in one place.
-Twenty-six automated checks cover seat validation, the JSON writer and the custom
-exceptions. In the evaluation the console menu listed twelve films, drew the 136-seat map
-with two seats marked as booked, and three threads that requested one seat produced exactly
-one success. The API answered HTTP 201 with the new booking, HTTP 409 for a repeated request
-and HTTP 200 for the cancellation, and the seat counter returned to its first value. The
-tests ran against a database of twelve films and 309 screenings; heavy traffic and a real
-payment gateway were outside the evaluation.
+Noirbox has a website, a Java program and a MySQL database, and the Java program is the
+layer in the middle. It takes a request from the browser or from the console menu, applies
+the rules and writes the result to MySQL through JDBC.
+
+Its hard problem is the same seat twice. Two customers can ask for seat C1 within the same
+second, and the program must either save both bookings completely or save neither. A booking
+therefore runs in one transaction: the program locks the screening row, asks a database
+function for the price of each seat, writes the booking and its seats, and commits. If a seat
+turns out to be sold, the whole transaction rolls back. The console menu and the REST server
+call the same service classes, so the rule exists once.
+
+The program has eight packages and fifteen endpoints, with twenty-six automated checks over
+seat validation, the JSON writer and the custom exceptions. In the evaluation the console
+listed twelve films and drew the 136 seat map with two seats marked booked, and three threads
+that asked for one seat produced exactly one success. The API answered 201 with the new
+booking, 409 for the repeat and 200 for the cancellation, and the seat counter returned to
+its first value. We did not test heavy traffic or a real payment gateway.
 
 # 1. Introduction
 

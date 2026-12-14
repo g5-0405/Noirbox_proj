@@ -1,5 +1,5 @@
 ---
-subject: Front End Engineering-II (25CSE0203)
+subject: Front End Engineering-II Project Report
 title: Noirbox – Online Movie Ticket Booking
 supervisor: Dr. Neha Gupta
 group: Group G5
@@ -8,22 +8,24 @@ members: Bhavesh (2510990436); Keshav Gupta (2510990405); Devansh (2510991468); 
 
 # Abstract
 
-Noirbox is a cinema booking application that lets a viewer choose a film, compare
-screenings, pick seats and retrieve a ticket. The main design problem is keeping the
-viewer's choices consistent while availability changes: a seat can be free when the map
-opens and occupied when the viewer reaches checkout. The React interface separates the
-current selection from the confirmed booking, keeps the draft in the browser, and asks the
-server for the booked seats of one screening every five seconds. If a selected seat becomes
-unavailable, the page removes it from the draft and names it in a message. We built eight
-pages inside one shared layout, with lazy loading per page, global state for the city and the
-customer, and one module that talks to the API. The interface is tested with Jest and React
-Testing Library: three suites and twenty checks, all passing. In the evaluation we opened
-every page against the running API on a 1200 by 850 pixel viewport. The seat map showed 134
-of 136 seats free for screening 1, the two occupied seats were exactly A1 and A2 from the
-database, and the price of an Executive seat was 264 rupees against a base of 220. The
-production build completed and the site is deployed at a public address. Booking through a
-real payment gateway, concurrent traffic and keyboard-only navigation were outside the
-evaluation.
+Noirbox is a cinema booking website. A viewer picks a city, a film, a screening and
+a few seats, pays at a demo checkout, and receives a ticket with a booking number that can be
+opened again later.
+
+The difficult part is timing. A seat may be free when the viewer opens the map and already
+sold when the viewer finishes paying. The React interface keeps the chosen seats in a draft
+that lives in the browser, separate from the confirmed booking, and asks the server for the
+booked seats of that screening every five seconds. When a seat in the draft has just been
+taken, the page removes it and says which one it was, so the rest of the selection survives.
+
+The site has eight pages in one layout. Each page loads lazily, the selected city and the
+demo customer sit in a shared context, and every request goes through one small API module.
+Twenty checks in three Jest suites cover the price rules and the main components, and all of
+them pass. For the evaluation we opened each page against the running API at 1200 by 850
+pixels. Screening 1 showed 134 of 136 seats free, the two occupied seats were A1 and A2 from
+the database, and an Executive seat cost 264 rupees against the base fare of 220. The
+production build also completes. We did not test a real payment gateway, two viewers booking
+at the same moment, or navigation with the keyboard only.
 
 # 1. Introduction
 

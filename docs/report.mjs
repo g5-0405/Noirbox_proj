@@ -44,7 +44,8 @@ function imageTag(src, alt, baseDir) {
   const file = path.resolve(baseDir, src)
   if (!fs.existsSync(file)) return `<span class="missing">[missing image: ${esc(src)}]</span>`
   const ext = path.extname(file).toLowerCase()
-  const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'image/png'
+  const mime =
+    ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.svg' ? 'image/svg+xml' : 'image/png'
   return `<img src="data:${mime};base64,${fs.readFileSync(file).toString('base64')}" alt="${esc(alt)}">`
 }
 
@@ -235,18 +236,19 @@ const CSS = `
   th { background: #eee; font-weight: bold; }
   .caption { margin: 4pt 0 0; font-size: 10.5pt; text-align: center; }
 
-  .cover { text-align: center; }
-  .cover .subject { font-size: 14pt; text-transform: uppercase; letter-spacing: 0.4pt; }
-  .cover .batch { font-size: 12pt; margin-top: 4pt; }
-  .cover .rule { border-top: 1.5pt solid #000; width: 60%; margin: 12mm auto; }
-  .cover .bigtitle { font-size: 24pt; font-weight: bold; line-height: 1.3; margin: 0 auto;
-                     max-width: 150mm; }
-  .cover .by { display: table; width: 100%; margin: 16mm auto 0; max-width: 160mm;
+  .cover { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cover .logo { display: block; width: 58mm; margin: 0 auto 9mm; }
+  .cover .subject { font-size: 15pt; font-weight: bold; }
+  .cover .batch { font-size: 12pt; margin-top: 3pt; }
+  .cover .bigtitle { font-size: 24pt; font-weight: bold; line-height: 1.3;
+                     margin: 24mm auto 0; max-width: 150mm; }
+  .cover .by { display: table; width: 100%; margin: 26mm auto 0; max-width: 155mm;
                font-size: 12pt; }
   .cover .col { display: table-cell; width: 50%; text-align: left; vertical-align: top; }
   .cover .label { font-weight: bold; }
   .cover .who { margin-top: 2pt; }
-  .cover .dept { margin-top: 18mm; font-weight: bold; }
+  .cover .foot { margin-top: auto; padding-top: 12mm; }
+  .cover .dept { font-weight: bold; }
   .cover .univ { margin-top: 2pt; max-width: 160mm; margin-left: auto; margin-right: auto; }
 
   .abstracttitle, .toctitle { font-size: 16pt; font-weight: bold; text-align: center;
@@ -388,12 +390,13 @@ const PAGINATE = String.raw`
 `
 
 // ---------------------------------------------------------------- html assembly
-function coverHtml(meta) {
+function coverHtml(meta, baseDir) {
   const members = (meta.members || '').split(';').map((m) => m.trim()).filter(Boolean)
+  const logo = meta.logo || 'assets/chitkara-logo.svg'
   return `<div class="sheet cover" data-page="1">
+  ${imageTag(logo, 'Chitkara University', baseDir).replace('<img ', '<img class="logo" ')}
   <div class="subject">${esc(meta.subject || '')}</div>
   <div class="batch">${esc(meta.batch || 'Semester-III (Batch-2025)')}</div>
-  <div class="rule"></div>
   <div class="bigtitle">${esc(meta.title || '')}</div>
   <div class="by">
     <div class="col">
@@ -406,8 +409,10 @@ function coverHtml(meta) {
       ${members.map((m) => `<div class="who">${esc(m)}</div>`).join('\n      ')}
     </div>
   </div>
-  <div class="dept">${esc(meta.department || 'Department of Computer Science and Engineering')}</div>
-  <div class="univ">${esc(meta.university || 'Chitkara University Institute of Engineering & Technology, Chitkara University, Punjab')}</div>
+  <div class="foot">
+    <div class="dept">${esc(meta.department || 'Department of Computer Science and Engineering')}</div>
+    <div class="univ">${esc(meta.university || 'Chitkara University Institute of Engineering & Technology, Chitkara University, Punjab')}</div>
+  </div>
 </div>`
 }
 
@@ -449,7 +454,7 @@ function buildHtml(mdPath) {
   return `<!doctype html><html><head><meta charset="utf-8">
 <title>${esc(meta.title || 'Report')}</title><style>${CSS}</style></head><body>
 <div id="sheets">
-${coverHtml(meta)}
+${coverHtml(meta, baseDir)}
 ${abs}
 ${tocHtml(toc)}
 </div>

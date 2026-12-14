@@ -1,5 +1,5 @@
 ---
-subject: Database Management System (24CSE0209)
+subject: Database Management System Project Report
 title: Noirbox – Online Movie Ticket Booking
 supervisor: Dr. Neha Gupta
 group: Group G5
@@ -8,22 +8,22 @@ members: Bhavesh (2510990436); Keshav Gupta (2510990405); Devansh (2510991468); 
 
 # Abstract
 
-Noirbox is a cinema booking application. The viewer picks a city, a film, a screening and a
-seat, and receives a ticket. The database behind it must keep three promises at the same
-time: every booking is stored without repetition, one seat of one screening is sold only
-once, and the seat count and the reports stay correct without being typed by hand. We
-designed a relational schema of twelve tables in third normal form, with three views, three
-triggers, four functions and four stored procedures. The booking workflow runs inside one
-transaction that locks the screening row and rolls back on any failure, and a unique key on
-the screening and seat pair rejects a second sale of the same seat. We evaluated the
-database with seventeen use cases, executed on MySQL 8.0.46 against the sample data of six
-cities, ten theatres, twelve films and 309 screenings. Every use case ran as designed: the
-booking procedure reduced the available count by the number of seats in one transaction, a
-repeated request for the same seat failed with error 1062 and left no partial booking, the
-cancellation restored the count, and the `EXPLAIN` output showed that the show listing
-query uses the index on the film and date instead of reading the whole table. The samples
-of this evaluation are small; concurrent traffic, backup scheduling and long-term growth
-were not measured.
+Noirbox sells cinema tickets, so the database has to keep three promises at once. A
+booking is stored once. A seat of one screening is sold to one person only. The seat count
+and the reports stay correct without anyone typing them by hand.
+
+The schema has twelve tables in third normal form, three views, three triggers, four functions
+and four stored procedures. A booking runs inside one transaction that locks the screening
+row, and a unique key on the pair of screening and seat rejects a second sale of the same
+seat. If any step fails, the transaction rolls back and nothing is left behind.
+
+We tested the database with seventeen use cases on MySQL 8.0.46, using six cities, ten
+theatres, twelve films and 309 screenings. Each case behaved as designed. The booking
+procedure reduced the available count by the number of seats in the same transaction. A
+repeated request for the same seat failed with error 1062 and left no partial booking.
+Cancelling restored the count, and `EXPLAIN` showed the show listing using the index on film
+and date instead of reading the whole table. The sample data is small, so we did not measure
+concurrent load, backup schedules or long-term growth.
 
 # 1. Introduction
 
