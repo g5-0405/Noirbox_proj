@@ -124,44 +124,6 @@ npm run dev
 
 Open <http://localhost:5173>. The API answers on <http://localhost:8080/api/health>.
 
-## Run it in VS Code from scratch
-
-1. Install **JDK 17**, **Node.js 24** and **MySQL 8**. Add `C:\Program Files\MySQL\MySQL
-Server 8.0\bin` to `PATH` so the `mysql` command works.
-2. In VS Code choose **File > Open Folder** and open the folder `noirbox_proj`.
-3. Install the VS Code extension **Extension Pack for Java** (it brings the Java
-language support, the debugger and the build tools).
-4. Open `java-app/config/db.properties` and set your own MySQL password.
-5. Load the database. In VS Code choose **Terminal > New Terminal** and run:
-
-   ```bash
-   mysql -u root -p < database/01_schema.sql
-   mysql -u root -p < database/02_triggers.sql
-   mysql -u root -p < database/03_sample_data.sql
-   mysql -u root -p < database/04_procedures_functions.sql
-   ```
-
-6. Install the website packages once: `cd Project-1-main && npm install`.
-7. Press **Ctrl+Shift+P**, type **Run Task** and pick one of these tasks:
-
-   | Task | What it does |
-   |---|---|
-   | `Java: run API` | starts the API on port 8080 |
-   | `Java: run console app` | starts the console menu |
-   | `Java: run tests` | runs the 26 Java checks |
-   | `Website: dev server` | starts the site on port 5173 |
-   | `Website: test` | runs the 20 website tests |
-   | `Website: build` | makes the production build |
-   | `Reports: build PDFs` | rebuilds the three report PDFs |
-
-8. Run `Java: run API` first, then `Website: dev server`, then open
-<http://localhost:5173>.
-
-The folder `.vscode/` holds the settings that make this work: the Java source folder, the
-output folder, the MySQL connector jar as a library, and the seven tasks above. The Java
-files also open and compile with the normal **Run** button, because `.vscode/settings.json`
-tells VS Code where the sources and the jar are.
-
 ---
 
 # Part 2 — Database Management System (24CSE0209)
